@@ -1,0 +1,115 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_10_AdvancedNormalization.pdf" target="_blank" rel="noopener noreferrer">Ders 10 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>İleri normalizasyon: closure, BCNF, 4NF, 5NF</h1>
+  <p class="lead">Armstrong aksiyomlarıyla anahtarı kanıtlamak ve 3NF’nin yakalayamadığı fazlalıkları temizlemek.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="armstrong" data-min="5">
+<h2>Armstrong aksiyomları</h2>
+<p>Az sayıda FD’den geri kalan hepsini türetebiliriz. Bir X kümesinden türeyen bütün FD’lere X’in <strong>closure</strong>’ı denir: $X^+$.</p>
+<div class="table-wrap"><table><thead><tr><th>Kural</th><th>İfade</th></tr></thead><tbody><tr><td>Reflexivity</td><td>$B \subseteq A$ ise $A \rightarrow B$</td></tr><tr><td>Augmentation</td><td>$A \rightarrow B$ ise $A,C \rightarrow B,C$</td></tr><tr><td>Transitivity</td><td>$A \rightarrow B$ ve $B \rightarrow C$ ise $A \rightarrow C$</td></tr><tr><td>Decomposition</td><td>$A \rightarrow B,C$ ise $A \rightarrow B$ ve $A \rightarrow C$</td></tr><tr><td>Union</td><td>$A \rightarrow B$ ve $A \rightarrow C$ ise $A \rightarrow B,C$</td></tr><tr><td>Composition</td><td>$A \rightarrow B$ ve $C \rightarrow D$ ise $A,C \rightarrow B,D$</td></tr></tbody></table></div>
+<p>İlk üçü temel aksiyomlardır; diğerleri onlardan türetilir.</p>
+<div class="box box--trap"><span class="box__label">Tuzak · sol taraf bölünmez</span><p>Decomposition yalnızca <strong>sağ</strong> tarafta çalışır. $A,B \rightarrow C$’den $A \rightarrow C$ çıkmaz.</p></div>
+<div class="quiz" id="an-dec">
+  <p class="quiz__q">$A,B \rightarrow C,D$ veriliyor. Hangisi kesin doğrudur?</p>
+  <button class="quiz__opt">$A \rightarrow C$<span class="why">Sol taraf parçalanamaz.</span></button>
+  <button class="quiz__opt" data-correct>$A,B \rightarrow D$<span class="why">Sağ tarafı bölmek decomposition kuralıdır.</span></button>
+  <button class="quiz__opt">$C,D \rightarrow A,B$<span class="why">FD’ler tersine çevrilemez.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="closure" data-min="6">
+<h2>Closure ile anahtar bulmak</h2>
+<p>Slayttaki <code>Sample(A, B, C, D, E)</code> relation’ının FD’leri: $A \rightarrow C$, $C \rightarrow A$, $B \rightarrow D$, $A,B \rightarrow E$. Bir attribute kümesinin closure’ı <strong>bütün</strong> sütunları veriyorsa küme superkey’dir.</p>
+<div id="closure-lab"></div>
+<div class="box box--trap"><span class="box__label">Tuzak · yalnızca determinantlara bakmak</span><p>Slayt anahtarı verilen determinantlar arasında arar ve (A, B)’yi bulur. Closure ise <strong>(B, C)</strong>’nin de candidate key olduğunu gösterir: $C \rightarrow A$ sayesinde (B, C)’den A’ya, oradan E’ye ulaşılır.</p></div>
+<div class="quiz" id="an-clo">
+  <p class="quiz__q">Aynı FD’lerle $\{A\}^+$ nedir?</p>
+  <button class="quiz__opt" data-correct>$\{A, C\}$<span class="why">$A \rightarrow C$ uygulanır; B olmadığından D ve E gelmez.</span></button>
+  <button class="quiz__opt">$\{A, C, D\}$<span class="why">D için B gerekir.</span></button>
+  <button class="quiz__opt">$\{A, B, C, D, E\}$<span class="why">A tek başına anahtar değildir.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="bcnf" data-min="6">
+<h2>BCNF: her determinant bir candidate key</h2>
+<p>3NF, $A \rightarrow B$’ye B bir <em>primary-key attribute</em>’u ise A candidate key olmasa da izin verir. <strong>BCNF</strong> bu istisnayı kaldırır.</p>
+<div class="box box--example"><span class="box__label">Slayt örneği · StaffPropertyInspection</span><p>Kural: bir personel aynı gün boyunca tek araba kullanır, yani $\text{staffNo}, \text{iDate} \rightarrow \text{carReg}$. 3NF’deki <code>PropertyInspect(propertyNo, iDate, iTime, comments, staffNo, carReg)</code> tablosunda <code>(staffNo, iDate)</code> candidate key değildir: <strong>BCNF ihlali</strong>.</p><p>Çözüm: <code>StaffCar(<u>staffNo, iDate</u>, carReg)</code> ve <code>Inspection(<u>propertyNo, iDate</u>, iTime, comments, staffNo*)</code>. Yanlarında <code>Property</code> ve <code>Staff</code> tabloları 2NF ve 3NF adımlarından gelir.</p></div>
+<div class="box box--rule"><span class="box__label">Kural · ne zaman şüphelen?</span><p>İki veya daha çok <strong>bileşik</strong> candidate key varsa ve bunlar <strong>örtüşüyorsa</strong>. Tek candidate key varsa 3NF ve BCNF aynıdır.</p></div>
+<div class="quiz" id="an-bcnf">
+  <p class="quiz__q">BCNF’deki her relation hakkında hangisi doğrudur?</p>
+  <button class="quiz__opt" data-correct>Aynı zamanda 3NF’dir<span class="why">BCNF, 3NF’den daha sıkıdır.</span></button>
+  <button class="quiz__opt">Aynı zamanda 4NF’dir<span class="why">Nontrivial multi-valued dependency kalabilir.</span></button>
+  <button class="quiz__opt">Her zaman tek candidate key’i vardır<span class="why">Birden çok olabilir; şart her determinantın anahtar olmasıdır.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="4nf-5nf" data-min="5">
+<h2>4NF ve 5NF</h2>
+<p><code>BranchStaffOwner(branchNo, sName, oName)</code>: B003’ün personeli {Ann Beech, David Ford}, mal sahipleri {Carol Farrel, Tina Murphy}. İkisi birbirinden <strong>bağımsız</strong> olduğu için her birleşim yazılır: 2 × 2 = 4 satır.</p>
+<div class="box box--rule"><span class="box__label">Kural · MVD ve 4NF</span><p><strong>Multi-valued dependency</strong>: her A için bir B kümesi ve bir C kümesi vardır, B ile C bağımsızdır. Yazımı $A \twoheadrightarrow B$, $A \twoheadrightarrow C$. <strong>4NF</strong> = BCNF + nontrivial MVD yok.</p></div>
+<p>Çözüm: <code>BranchStaff(branchNo, sName)</code> ve <code>BranchOwner(branchNo, oName)</code>.</p>
+<p><strong>5NF:</strong> join dependency içermeyen relation. Bazı tablolar iki parçaya kayıpsız ayrılamaz ama üç veya daha çok parçaya ayrılabilir. Yanlış bölme, join sırasında <strong>spurious tuple</strong> (sahte satır) üretir.</p>
+<div class="quiz" id="an-4nf">
+  <p class="quiz__q">Bir şubenin 5 personeli ve 4 mal sahibi var, ikisi bağımsız. Tek tabloda ve 4NF’ye ayrılmış hâlde toplam kaç satır gerekir?</p>
+  <button class="quiz__opt">9 ve 20<span class="why">Sıra ters: tek tablo çarpım, ayrılmış hâli toplam ister.</span></button>
+  <button class="quiz__opt">20 ve 20<span class="why">Ayırmanın kazancı tam olarak satır sayısını düşürmesidir.</span></button>
+  <button class="quiz__opt" data-correct>20 ve 9<span class="why">Tek tabloda 5 × 4 birleşim, ayrı tablolarda 5 + 4 satır.</span></button>
+</div>
+</section>
+
+</article>
+<script>
+(function () {
+  if (!window.Lab) return;
+  function pick(host, items, draw) {
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:12px 0";
+    let body = document.createElement("div");
+    host.append(bar, body);
+    items.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn--sm"; b.textContent = it.name;
+      b.addEventListener("click", () => {
+        Array.from(bar.children).forEach((x) => { x.classList.toggle("btn--accent", x === b); x.setAttribute("aria-pressed", x === b); });
+        const fresh = document.createElement("div");
+        body.replaceWith(fresh); body = fresh;
+        draw(fresh, it);
+      });
+      bar.append(b);
+    });
+    bar.firstChild.click();
+  }
+
+  const host = document.getElementById("closure-lab");
+  if (!host) return;
+  const fds = [["A","C"],["C","A"],["B","D"],["AB","E"]], all = "ABCDE";
+  function closure(start) {
+    const set = new Set(start), frames = [{ caption: `Başlangıç: {${start.split("").join(", ")}}.`, set: [...set], k: -1 }];
+    let grew = true;
+    while (grew) {
+      grew = false;
+      fds.forEach(([l, r], k) => {
+        if ([...l].every((x) => set.has(x)) && !set.has(r)) { set.add(r); grew = true; frames.push({ caption: `${[...l].join(", ")} → ${r} uygulandı, ${r} eklendi.`, set: [...set], k }); }
+      });
+    }
+    const full = set.size === all.length;
+    const minimal = full && [...start].every((x) => closureSize(start.replace(x, "")) < all.length);
+    frames.push({ caption: full ? (minimal ? "Bütün sütunlar geldi ve hiçbir parça atılamıyor: <strong>candidate key</strong>." : "Bütün sütunlar geldi ama bir parça atılabilir: yalnızca <strong>superkey</strong>.") : `Yeni sütun eklenemiyor. Eksik: ${[...all].filter((x) => !set.has(x)).join(", ")}. <strong>Anahtar değil.</strong>`, set: [...set], k: -1 });
+    return frames;
+  }
+  function closureSize(start) {
+    const set = new Set(start); let n = -1;
+    while (n !== set.size) { n = set.size; fds.forEach(([l, r]) => { if ([...l].every((x) => set.has(x))) set.add(r); }); }
+    return set.size;
+  }
+  pick(host, ["A", "AB", "BC", "ABC", "AC"].map((s) => ({ name: `{${[...s].join(", ")}}⁺`, s })), (el, it) => {
+    Lab.stepper(el, { title: "Closure hesabı", frames: closure(it.s), interval: 1500, render(f, i, stage) {
+      stage.innerHTML = `<p style="display:flex;gap:8px;flex-wrap:wrap">${[...all].map((x) => `<span style="padding:6px 14px;border:1px solid var(--stone-300);border-radius:var(--radius-md);${f.set.includes(x) ? "background:var(--ok-bg);font-weight:600" : ""}">${x}</span>`).join("")}</p><ul>${fds.map(([l, r], k) => `<li>${k === f.k ? "<strong>" : ""}${[...l].join(", ")} → ${r}${k === f.k ? " ✓</strong>" : ""}</li>`).join("")}</ul>`;
+    } });
+  });
+})();
+</script>

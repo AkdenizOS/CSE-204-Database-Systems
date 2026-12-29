@@ -1,0 +1,138 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_04_SQL.pdf" target="_blank" rel="noopener noreferrer">Ders 4 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>SQL: Join, alt sorgu ve küme işlemleri</h1>
+  <p class="lead">Birden fazla tabloyu birleştirmek, eşleşmeyen satırları korumak ve sorgu içinde sorgu yazmak.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="inner-join" data-min="5">
+<h2>Join: süzülmüş kartezyen çarpım</h2>
+<p>Sonuç sütunları birden fazla tablodan geliyorsa alt sorgu yetmez, <strong>join</strong> gerekir. İki yazım aynı sonucu verir:</p>
+<pre><code>SELECT c.clientNo, lName, propertyNo, comment
+FROM Client c, Viewing v
+WHERE c.clientNo = v.clientNo;
+
+SELECT c.clientNo, lName, propertyNo, comment
+FROM Client c JOIN Viewing v ON c.clientNo = v.clientNo;</code></pre>
+<div class="box box--intuition"><span class="box__label">Sezgi</span><p>Önce her satırı her satırla eşleştir (<strong>Cartesian product</strong>), sonra koşulu sağlamayan çiftleri at. 6 × 5 satırdan 30 çift doğar; join koşulu gerçek eşleşmeleri bırakır.</p></div>
+<div class="box box--trap"><span class="box__label">Tuzak · unutulan join koşulu</span><p>$n$ tabloyu birleştirirken genellikle en az $n-1$ join koşulu gerekir. 2018 vizesinde “Auburn’de çalışan ve saatlik ücreti 20’den fazla olanlar” dört tablo ve <strong>üç</strong> join koşulu ister.</p></div>
+<div class="quiz" id="sj-count">
+  <p class="quiz__q">4 satırlı A ile 3 satırlı B, <code>FROM A, B</code> ile <code>WHERE</code> olmadan sorgulanıyor. Kaç satır gelir?</p>
+  <button class="quiz__opt" data-correct>12<span class="why">Koşul yoksa kartezyen çarpımın tamamı döner: 4 × 3.</span></button>
+  <button class="quiz__opt">7<span class="why">Toplama <code>UNION ALL</code> benzeri bir işlemde olur.</span></button>
+  <button class="quiz__opt">En fazla 4<span class="why">Eşleştirme koşulu olmadığı için sınırlama yok.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="outer-join" data-min="6">
+<h2>Outer join: eşleşmeyeni koru</h2>
+<p>Inner join, eşi olmayan satırı siler. <code>LEFT</code>, <code>RIGHT</code> ve <code>FULL</code> join bu satırları korur ve boş kalan tarafı <strong>null</strong> ile doldurur. Slayttaki iki tabloyla dene:</p>
+<div id="join-lab"></div>
+<div class="box box--example"><span class="box__label">Ne zaman gerekir?</span><p>“Hiç ilanı olmayanlar <em>dahil</em> bütün şubeler” cümlesindeki “dahil”, outer join işaretidir.</p></div>
+<div class="quiz" id="sj-left">
+  <p class="quiz__q">“Hiç dersi olmayan hocalar da listede olsun” isteniyor. <code>Teacher t ? CourseSemester cs</code> için hangisi?</p>
+  <button class="quiz__opt"><code>JOIN</code><span class="why">Dersi olmayan hoca satırı düşer.</span></button>
+  <button class="quiz__opt"><code>RIGHT JOIN</code><span class="why">Bu, eşi olmayan <em>dersleri</em> korur.</span></button>
+  <button class="quiz__opt" data-correct><code>LEFT JOIN</code><span class="why">Soldaki tablonun, yani hocaların tüm satırları korunur.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="subquery" data-min="6">
+<h2>Alt sorgular: tek değer, küme, ANY / ALL</h2>
+<p>Maaşı ortalamadan yüksek personel? <code>WHERE salary &gt; AVG(salary)</code> yazamazsın, çünkü aggregate <code>WHERE</code> içinde kullanılamaz. Ortalamayı ayrı bir sorguya hesaplat:</p>
+<pre><code>SELECT staffNo, lName, salary - (SELECT AVG(salary) FROM Staff) AS salDiff
+FROM Staff
+WHERE salary &gt; (SELECT AVG(salary) FROM Staff);</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Alt sorgu ne döndürüyor?</th><th>Kullan</th></tr></thead><tbody><tr><td>Tek değer</td><td><code>=</code>, <code>&lt;</code>, <code>&gt;</code></td></tr><tr><td>Bir sütun, çok satır</td><td><code>IN</code>, <code>NOT IN</code>, <code>ANY</code>/<code>SOME</code>, <code>ALL</code></td></tr><tr><td>Sadece var mı yok mu?</td><td><code>EXISTS</code>, <code>NOT EXISTS</code></td></tr></tbody></table></div>
+<p>B003 maaşları {12000, 18000, 24000} olsun. <code>&gt; ANY</code> en az birinden büyük (yani 12000’den), <code>&gt; ALL</code> hepsinden büyük (yani 24000’den) demektir.</p>
+<div class="box box--trap"><span class="box__label">Tuzak · NOT IN ve null</span><p>Alt sorgu tek bir null bile döndürürse <code>NOT IN</code> hiçbir satır için doğru olmaz. <code>NOT EXISTS</code> kullan veya null’ları alt sorguda ele.</p></div>
+<div class="quiz" id="sj-any">
+  <p class="quiz__q">Hangisi <code>salary &gt; ALL (B003 maaşları)</code> ile aynıdır? (Maaşlar dolu ve null değil.)</p>
+  <button class="quiz__opt"><code>salary &gt; (SELECT MIN(salary) …)</code><span class="why">Bu <code>&gt; ANY</code> ile aynıdır.</span></button>
+  <button class="quiz__opt" data-correct><code>salary &gt; (SELECT MAX(salary) …)</code><span class="why">En büyüğünden büyükse hepsinden büyüktür.</span></button>
+  <button class="quiz__opt"><code>salary IN (…)</code><span class="why"><code>IN</code>, <code>= ANY</code> ile aynıdır.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="exists-set" data-min="5">
+<h2>EXISTS ve küme işlemleri</h2>
+<p><code>EXISTS</code> alt sorguda <strong>en az bir satır</strong> varsa doğrudur. İçteki sorgu dıştaki satıra bağlanmalıdır:</p>
+<pre><code>SELECT staffNo, lName
+FROM Staff s
+WHERE EXISTS (SELECT *
+              FROM Branch b
+              WHERE s.branchNo = b.branchNo AND city = 'London');</code></pre>
+<div class="box box--trap"><span class="box__label">Tuzak · bağlantıyı unutmak</span><p><code>s.branchNo = b.branchNo</code> silinirse alt sorgu her personel için “Londra’da bir şube var mı?” sorusuna döner ve <strong>herkes</strong> listelenir.</p></div>
+<div class="table-wrap"><table><thead><tr><th>İşlem</th><th>Döndürdüğü</th><th>Alternatif</th></tr></thead><tbody><tr><td><code>UNION</code></td><td>İkisinden en az birinde olanlar</td><td>—</td></tr><tr><td><code>INTERSECT</code></td><td>İkisinde de olanlar</td><td>join veya <code>EXISTS</code></td></tr><tr><td><code>EXCEPT</code></td><td>İlkinde olup ikincisinde olmayanlar</td><td><code>NOT IN</code> / <code>NOT EXISTS</code></td></tr></tbody></table></div>
+<p>İki sorgu <strong>union-compatible</strong> olmalıdır: aynı sayıda sütun, uyumlu veri tipleri. <code>ALL</code> yazılmazsa yinelenenler atılır.</p>
+<div class="quiz" id="sj-except">
+  <p class="quiz__q">“Şubesi olan ama ilanı olmayan şehirler” hangi işlemdir?</p>
+  <button class="quiz__opt"><code>INTERSECT</code><span class="why">Bu, ikisi de olan şehirleri verir.</span></button>
+  <button class="quiz__opt"><code>UNION</code><span class="why">Bu, en az biri olan şehirleri verir.</span></button>
+  <button class="quiz__opt" data-correct><code>EXCEPT</code><span class="why">Şube şehirlerinden ilan şehirleri çıkarılır.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="sinav-sorgulari" data-min="5">
+<h2>Vizede nasıl soruluyor?</h2>
+<p>Yöntem: (1) istenen sütunları yaz, (2) hangi tablolarda olduklarını bul, (3) aradaki foreign key zincirini kur, (4) satır koşulunu <code>WHERE</code>’e, grup koşulunu <code>HAVING</code>’e koy.</p>
+<div data-exam-ref="2018-vize-q6-select"></div>
+<div data-exam-ref="2019-vize-s5-select"></div>
+</section>
+
+</article>
+<script>
+(function () {
+  if (!window.Lab) return;
+  const table = (head, rows, mark) => `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr${mark && mark(i) ? ` style="background:var(--${mark(i)})"` : ""}>${r.map((c) => `<td>${c === null ? "<em>null</em>" : c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+  function pick(host, items, draw) {
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:12px 0";
+    let body = document.createElement("div");
+    host.append(bar, body);
+    items.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn--sm"; b.textContent = it.name;
+      b.addEventListener("click", () => {
+        Array.from(bar.children).forEach((x) => { x.classList.toggle("btn--accent", x === b); x.setAttribute("aria-pressed", x === b); });
+        const fresh = document.createElement("div");
+        body.replaceWith(fresh); body = fresh;
+        draw(fresh, it);
+      });
+      bar.append(b);
+    });
+    bar.firstChild.click();
+  }
+
+  const host = document.getElementById("join-lab");
+  if (!host) return;
+  const B = [["B003","Glasgow"],["B004","Bristol"],["B002","London"]];
+  const P = [["PA14","Aberdeen"],["PL94","London"],["PG4","Glasgow"]];
+  const H = ["branchNo","bCity","propertyNo","pCity"];
+  function run(kind) {
+    const out = [], usedP = new Set(), frames = [];
+    const snap = (caption, b, tone) => frames.push({ caption, b, tone, out: out.map((r) => r.slice()) });
+    snap("Sol tablo Branch1, sağ tablo PropertyForRent1. Koşul: bCity = pCity.", -1);
+    B.forEach((b, i) => {
+      const hits = P.filter((p, j) => { if (p[1] === b[1]) { usedP.add(j); return true; } return false; });
+      hits.forEach((p) => out.push([...b, ...p]));
+      if (hits.length) snap(`${b[1]} için eş bulundu: ${hits.map((p) => p[0]).join(", ")}.`, i, "ok-bg");
+      else if (kind === "LEFT" || kind === "FULL") { out.push([...b, null, null]); snap(`${b[1]} eşleşmedi ama ${kind} JOIN şubeyi korur, sağ taraf null.`, i, "ok-bg"); }
+      else snap(`${b[1]} eşleşmedi; ${kind} JOIN bu şubeyi atar.`, i, "bad-bg");
+    });
+    if (kind === "RIGHT" || kind === "FULL") {
+      P.forEach((p, j) => { if (!usedP.has(j)) { out.push([null, null, ...p]); snap(`${p[0]} (${p[1]}) hiçbir şubeyle eşleşmedi; ${kind} JOIN onu korur, sol taraf null.`, -1); } });
+    }
+    snap(`Bitti: ${kind} JOIN ${out.length} satır döndürdü.`, -1);
+    return frames;
+  }
+  pick(host, ["INNER", "LEFT", "RIGHT", "FULL"].map((k) => ({ name: k + " JOIN", kind: k })), (el, it) => {
+    Lab.stepper(el, { title: it.name, frames: run(it.kind), interval: 1600, render(f, i, stage) {
+      stage.innerHTML = "<p>Branch1</p>" + table(["branchNo","bCity"], B, (r) => (r === f.b ? f.tone : "")) + "<p>PropertyForRent1</p>" + table(["propertyNo","pCity"], P) + "<p>Sonuç</p>" + table(H, f.out);
+    } });
+  });
+})();
+</script>

@@ -1,0 +1,74 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_02_Introduction.pdf" target="_blank" rel="noopener noreferrer">Ders 2 slaytı (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_03_RelationalModel.pdf" target="_blank" rel="noopener noreferrer">Ders 3 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>İlişkisel model, anahtarlar ve bütünlük</h1>
+  <p class="lead">Neden dosya yerine DBMS kullanıyoruz, bir tablo ne zaman “relation” olur ve vizelerde her yıl tanımı istenen anahtar ve bütünlük kuralları.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="neden-dbms" data-min="4">
+<h2>Dosyalardan veritabanına</h2>
+<p>Öğrenci işleri ve kütüphane, aynı öğrencinin adresini kendi dosyasında tutsun. Öğrenci taşınınca biri güncellenir, diğeri eski kalır. <strong>File-based</strong> yaklaşımın sorunları hep bu kökten çıkar:</p>
+<div class="table-wrap"><table><thead><tr><th>Sorun</th><th>Ne demek?</th></tr></thead><tbody><tr><td>Separation and isolation</td><td>Her program kendi verisini tutar, ötekinden haberi olmaz</td></tr><tr><td>Duplication</td><td>Aynı veri birden çok yerde, farklı değer veya formatta</td></tr><tr><td>Data dependence</td><td>Dosya yapısı program kodunun içinde tanımlı</td></tr><tr><td>Incompatible formats</td><td>Farklı dillerin dosyaları birbirini okuyamaz</td></tr><tr><td>Fixed queries</td><td>Her yeni soru için yeni program yazılır</td></tr></tbody></table></div>
+<div class="box box--rule"><span class="box__label">Kural · üç temel tanım</span><ul><li><strong>Database:</strong> bir kurumun bilgi ihtiyacı için tasarlanmış, mantıksal olarak ilişkili, <em>paylaşılan</em> veri ve bu verinin tanımı (system catalog / metadata).</li><li><strong>DBMS:</strong> veritabanını tanımlama, oluşturma, sürdürme ve erişimi denetleme yazılımı.</li><li><strong>DDL</strong> yapıyı tanımlar, <strong>DML</strong> veriyi sorgular ve değiştirir.</li></ul></div>
+<p>Bedeli de var: karmaşıklık, boyut, lisans ve donanım maliyeti, dönüşüm maliyeti ve arızanın herkesi etkilemesi.</p>
+</section>
+
+<section class="lsec" id="terimler" data-min="4">
+<h2>Relation’ın dili</h2>
+<p>Slaytlardaki DreamHome örneğinden küçük bir <code>Branch</code> tablosu:</p>
+<div class="table-wrap"><table><thead><tr><th>branchNo</th><th>street</th><th>city</th></tr></thead><tbody><tr><td>B005</td><td>22 Deer Rd</td><td>London</td></tr><tr><td>B007</td><td>16 Argyll St</td><td>Aberdeen</td></tr><tr><td>B003</td><td>163 Main St</td><td>Glasgow</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Terim</th><th>Anlamı</th><th>Burada</th></tr></thead><tbody><tr><td>Attribute</td><td>Adlandırılmış sütun</td><td><code>city</code></td></tr><tr><td>Tuple</td><td>Satır</td><td>B005 satırı</td></tr><tr><td>Degree</td><td>Attribute sayısı</td><td>3</td></tr><tr><td>Cardinality</td><td>Tuple sayısı</td><td>3</td></tr><tr><td>Domain</td><td>Bir attribute için izinli değerler</td><td>Geçerli şube numaraları</td></tr></tbody></table></div>
+<div class="box box--rule"><span class="box__label">Kural · bir tablonun relation olması için</span><ul><li>Her hücrede tek (<strong>atomic</strong>) değer bulunur.</li><li>Attribute adları farklıdır; bir sütunun değerleri aynı domain’den gelir.</li><li>Yinelenen tuple yoktur.</li><li>Satır ve sütun sırasının anlamı yoktur.</li></ul></div>
+<div class="box box--trap"><span class="box__label">Tuzak · cardinality iki anlama gelir</span><p>İlişkisel modelde <strong>cardinality</strong> satır sayısıdır. ER modelinde ise bir ilişkiye katılabilecek <em>en fazla</em> occurrence sayısıdır. Soruda hangi modelden söz edildiğine bak.</p></div>
+<div class="quiz" id="rm-degree">
+  <p class="quiz__q">4 sütunlu bir tabloya 3 yeni satır eklendi. Ne değişti?</p>
+  <button class="quiz__opt">Degree 7 oldu<span class="why">Degree sütun sayısıdır; satır eklemek onu değiştirmez.</span></button>
+  <button class="quiz__opt" data-correct>Yalnızca cardinality 3 arttı<span class="why">Doğru: cardinality tuple sayısıdır, degree 4 kaldı.</span></button>
+  <button class="quiz__opt">Hem degree hem cardinality arttı<span class="why">Sütun eklenmediği için degree aynı kalır.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="anahtarlar" data-min="6">
+<h2>Superkey’den foreign key’e</h2>
+<p><code>Student(studentNo, tcNo, name)</code> tablosunda hangi sütunlar bir öğrenciyi tek başına belirler? <code>studentNo</code> ve <code>tcNo</code>. <code>(studentNo, name)</code> de belirler ama <code>name</code> fazlalıktır.</p>
+<div class="table-wrap"><table><thead><tr><th>Anahtar</th><th>Tanım</th><th>Örnek</th></tr></thead><tbody><tr><td>Superkey</td><td>Tuple’ı benzersiz belirleyen attribute kümesi</td><td><code>(studentNo, name)</code></td></tr><tr><td>Candidate key</td><td>Hiçbir öz alt kümesi superkey olmayan superkey</td><td><code>studentNo</code>, <code>tcNo</code></td></tr><tr><td>Primary key</td><td>Seçilen candidate key</td><td><code>studentNo</code></td></tr><tr><td>Alternate key</td><td>Seçilmeyen candidate key</td><td><code>tcNo</code></td></tr><tr><td>Foreign key</td><td>Bir relation’ın (belki kendisinin) candidate key’iyle eşleşen attribute(lar)</td><td><code>Enrollment.studentNo</code></td></tr></tbody></table></div>
+<div class="box box--intuition"><span class="box__label">Sezgi · iki sınav</span><p>Candidate key iki sınavı geçer: <strong>uniqueness</strong> (tekrar etmez) ve <strong>irreducibility</strong> (parça atılamaz). Superkey yalnızca birincisini geçer.</p></div>
+<div class="quiz" id="rm-ck">
+  <p class="quiz__q"><code>Room(hotelNo, roomNo, type, price)</code> tablosunda oda numaraları her otelde 1’den başlıyor. Candidate key hangisi?</p>
+  <button class="quiz__opt"><code>roomNo</code><span class="why">Her otelde 1 numaralı oda var; tek başına benzersiz değil.</span></button>
+  <button class="quiz__opt"><code>(hotelNo, roomNo, type)</code><span class="why">Benzersiz ama <code>type</code> atılabilir; bu yalnızca superkey.</span></button>
+  <button class="quiz__opt" data-correct><code>(hotelNo, roomNo)</code><span class="why">Birlikte benzersiz ve hiçbiri atılamaz.</span></button>
+</div>
+<div data-exam-ref="2018-vize-q1"></div>
+</section>
+
+<section class="lsec" id="butunluk" data-min="5">
+<h2>Null ve bütünlük kuralları</h2>
+<p><strong>Null</strong>, değerin bilinmediğini ya da uygulanamadığını söyler. Sıfır, boşluk veya <code>FALSE</code> değildir; onlar birer değerdir.</p>
+<div class="box box--rule"><span class="box__label">Kural · Entity ve referential integrity</span><ul><li><strong>Entity integrity:</strong> base relation’da primary key’in hiçbir attribute’u null olamaz.</li><li><strong>Referential integrity:</strong> foreign key ya ana tablodaki bir candidate key değeriyle eşleşir ya da <em>tamamen</em> null’dır.</li><li><strong>General constraints:</strong> kurumun ek kuralları (“bir personel en fazla 100 ilanla ilgilenir”).</li></ul></div>
+<div class="box box--example"><span class="box__label">Örnek</span><p><code>Staff.branchNo = 'B099'</code> yazmak istiyorsun ama <code>Branch</code> içinde B099 yok: referential integrity ihlali. <code>NULL</code> yazmak ise, sütun izin veriyorsa, “henüz şubeye atanmadı” demektir ve geçerlidir.</p></div>
+<div class="quiz" id="rm-ref">
+  <p class="quiz__q">Hangisi <strong>entity integrity</strong> ihlalidir?</p>
+  <button class="quiz__opt" data-correct>Primary key’in bir parçasının null olması<span class="why">Tuple’ı ayırt edemeyiz; kural tam olarak bunu yasaklar.</span></button>
+  <button class="quiz__opt">Foreign key’in null olması<span class="why">Zorunlu katılım yoksa referential integrity buna izin verir.</span></button>
+  <button class="quiz__opt">Foreign key’in olmayan bir satırı göstermesi<span class="why">Bu referential integrity ihlalidir.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="view" data-min="4">
+<h2>Base relation ve view</h2>
+<p><strong>Base relation</strong> diskte saklanır. <strong>View</strong> ise base relation’lar üzerinde tanımlı bir sorgunun <em>dinamik</em> sonucudur; istendiğinde üretilir, temel veri değişince view da değişir.</p>
+<p>Ne kazandırır? Verinin bir kısmını gizleyerek güvenlik, kullanıcıya göre görünüm ve karmaşık sorguları sadeleştirme.</p>
+<div class="box box--trap"><span class="box__label">Tuzak · her view güncellenemez</span><p>Slayttaki kurala göre güncelleme, view <strong>tek</strong> base relation’a dayanıyor ve onun candidate key’ini içeriyorsa mümkündür. Birden çok tablo, aggregation veya grouping varsa mümkün değildir.</p></div>
+<div class="quiz" id="rm-view">
+  <p class="quiz__q">Tabloya yeni satır eklendi. Üzerindeki normal (materialized olmayan) view ne zaman güncel olur?</p>
+  <button class="quiz__opt">View yeniden <code>CREATE</code> edilince<span class="why">View tanımı aynı kalır; veriyi kopyalamaz.</span></button>
+  <button class="quiz__opt">Bir sonraki <code>COMMIT</code>’ten sonra elle yenilenince<span class="why">Elle yenileme yalnızca materialized view’lara özgüdür.</span></button>
+  <button class="quiz__opt" data-correct>Hemen; view her sorguda yeniden hesaplanır<span class="why">View saklı bir tanımdır, saklı veri değildir.</span></button>
+</div>
+<div data-exam-ref="2019-vize-s1"></div>
+</section>
+
+</article>

@@ -1,0 +1,329 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/course.schema.json",
+ "version": 2,
+ "code": "CSE 204",
+ "slug": "cse-204",
+ "repo": "CSE-204-Database-Systems",
+ "title": "Database Management Systems",
+ "program": "cse",
+ "year": 2,
+ "lead": "İlişkisel model, SQL, ER modelleme, normalizasyon ve veritabanı tasarımı; 2018–2025 vize, final ve quiz sorularıyla.",
+ "start": {
+  "title": "İlk dersten başla",
+  "page": "?konu=relational-model"
+ },
+ "questions": "exams/questions.json",
+ "parts": [
+  {
+   "id": "model-ve-sql",
+   "title": "İlişkisel model ve SQL",
+   "note": "Anahtarlar, bütünlük, sorgular, veri değiştirme ve yetki",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "relational-model",
+     "file": "lessons/relational-model.html",
+     "title": "İlişkisel model, anahtarlar ve bütünlük",
+     "lecture": "L2–3",
+     "min": 23,
+     "desc": "Dosya sorunları, relation terimleri, candidate / foreign key, bütünlük ve view."
+    },
+    {
+     "kind": "lesson",
+     "slug": "sql-select",
+     "file": "lessons/sql-select.html",
+     "title": "SQL: SELECT, filtreleme ve gruplama",
+     "lecture": "L4",
+     "min": 20,
+     "desc": "WHERE, LIKE, null, aggregate ve adım adım GROUP BY / HAVING."
+    },
+    {
+     "kind": "lesson",
+     "slug": "sql-joins",
+     "file": "lessons/sql-joins.html",
+     "title": "SQL: Join, alt sorgu ve küme işlemleri",
+     "lecture": "L4",
+     "min": 27,
+     "desc": "Inner ve outer join, ANY / ALL, EXISTS, UNION / INTERSECT / EXCEPT."
+    },
+    {
+     "kind": "lesson",
+     "slug": "sql-ddl-dml",
+     "file": "lessons/sql-ddl-dml.html",
+     "title": "SQL: Veri değiştirme, tablo, view ve yetki",
+     "lecture": "L4–5",
+     "min": 21,
+     "desc": "INSERT … SELECT, CREATE TABLE kısıtları, view ve GRANT."
+    }
+   ]
+  },
+  {
+   "id": "analiz-ve-er",
+   "title": "Analiz, ER modelleme ve normalizasyon",
+   "note": "Yaşam döngüsü, bağlantı tuzakları ve 3NF",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "db-development",
+     "file": "lessons/db-development.html",
+     "title": "Veritabanı geliştirme ve bilgi toplama",
+     "lecture": "L6–7",
+     "min": 18,
+     "desc": "Yaşam döngüsü, user view yaklaşımları, beş fact-finding tekniği."
+    },
+    {
+     "kind": "lesson",
+     "slug": "er-modeling",
+     "file": "lessons/er-modeling.html",
+     "title": "ER modelleme, fan ve chasm tuzakları, EER",
+     "lecture": "L8",
+     "min": 26,
+     "desc": "Multiplicity okuma, fan ve chasm trap adımlayıcısı, specialization."
+    },
+    {
+     "kind": "lesson",
+     "slug": "normalization",
+     "file": "lessons/normalization.html",
+     "title": "Normalizasyon: UNF’den 3NF’ye",
+     "lecture": "L9",
+     "min": 28,
+     "desc": "Anomaliler, FD türleri ve ProjectMembers’ın 3NF’ye dönüşümü."
+    }
+   ]
+  },
+  {
+   "id": "vize-tekrari",
+   "title": "Vize tekrarı",
+   "note": "Çıkmış vizeler ve quizler",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "2025 Vizesi",
+     "hash": "vize-2025",
+     "count": 7
+    },
+    {
+     "kind": "questions",
+     "title": "2023 Vizesi",
+     "hash": "vize-2023",
+     "count": 3
+    },
+    {
+     "kind": "questions",
+     "title": "2019 Vizesi (çözümlü)",
+     "hash": "vize-2019",
+     "count": 5
+    },
+    {
+     "kind": "questions",
+     "title": "2018 Vizesi (çözümlü)",
+     "hash": "vize-2018",
+     "count": 7
+    },
+    {
+     "kind": "questions",
+     "title": "Quizler (2023 ve 2025)",
+     "hash": "quizler",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "ileri-tasarim",
+   "title": "İleri normalizasyon ve veritabanı tasarımı",
+   "note": "BCNF, 4NF, tablo eşleme ve fiziksel tasarım",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "advanced-normalization",
+     "file": "lessons/advanced-normalization.html",
+     "title": "İleri normalizasyon: closure, BCNF, 4NF, 5NF",
+     "lecture": "L10",
+     "min": 22,
+     "desc": "Armstrong aksiyomları, closure hesaplayıcı, BCNF ve MVD."
+    },
+    {
+     "kind": "lesson",
+     "slug": "logical-design",
+     "file": "lessons/logical-design.html",
+     "title": "Kavramsal ve mantıksal tasarım",
+     "lecture": "L11–12",
+     "min": 23,
+     "desc": "Tasarım aşamaları ve ER’den tabloya eşleme adımlayıcısı."
+    },
+    {
+     "kind": "lesson",
+     "slug": "physical-design",
+     "file": "lessons/physical-design.html",
+     "title": "Fiziksel tasarım: derived data, index, güvenlik",
+     "lecture": "L13",
+     "min": 21,
+     "desc": "Derived data kararı, index seçimi, view ve güvenlik."
+    }
+   ]
+  },
+  {
+   "id": "final-tekrari",
+   "title": "Final tekrarı",
+   "note": "Final bütün dönemi kapsar",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "2025 Finali",
+     "hash": "final-2025",
+     "count": 4
+    },
+    {
+     "kind": "questions",
+     "title": "Final (tarihsiz): aşamalar ve eşleme",
+     "hash": "final-tarihsiz",
+     "count": 13
+    },
+    {
+     "kind": "questions",
+     "title": "2021 Finali (çözümlü)",
+     "hash": "final-2021",
+     "count": 4
+    },
+    {
+     "kind": "questions",
+     "title": "Alıştırma soruları (çıkmış soru değildir)",
+     "hash": "alistirma",
+     "count": 14
+    },
+    {
+     "kind": "questions",
+     "title": "Soru bankası ve tüm sınav arşivi"
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 01 — Giriş ve syllabus",
+   "file": "resources/slides/CSE204_Lecture_01_IntroAndSyllabus.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 02 — Introduction",
+   "file": "resources/slides/CSE204_Lecture_02_Introduction.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 03 — Relational Model",
+   "file": "resources/slides/CSE204_Lecture_03_RelationalModel.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 04 — SQL",
+   "file": "resources/slides/CSE204_Lecture_04_SQL.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 05 — Advanced SQL",
+   "file": "resources/slides/CSE204_Lecture_05_SQL_Advanced.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 06 — Database Development",
+   "file": "resources/slides/CSE204_Lecture_06_DBDev.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 07 — Database Analysis",
+   "file": "resources/slides/CSE204_Lecture_07_DBAnalysis.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 08 — E-R Modeling",
+   "file": "resources/slides/CSE204_Lecture_08_ERModeling.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 09 — Normalization",
+   "file": "resources/slides/CSE204_Lecture_09_Normalization.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 10 — Advanced Normalization",
+   "file": "resources/slides/CSE204_Lecture_10_AdvancedNormalization.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 11 — Conceptual Design",
+   "file": "resources/slides/CSE204_Lecture_11_ConceptualDesign.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 12 — Logical Design",
+   "file": "resources/slides/CSE204_Lecture_12_LogicalDesign.pdf"
+  },
+  {
+   "group": "Ders Slaytları",
+   "title": "Ders 13 — Physical Design",
+   "file": "resources/slides/CSE204_Lecture_13_PhysicalDesign.pdf"
+  },
+  {
+   "group": "Toplu Slaytlar",
+   "title": "Bütün dersler (İngilizce)",
+   "file": "resources/slides/CSE204ALL.pdf"
+  },
+  {
+   "group": "Toplu Slaytlar",
+   "title": "Bütün dersler (Türkçe çeviri)",
+   "file": "resources/slides/TR_CSE204ALL.pdf"
+  },
+  {
+   "group": "Ders Kitabı",
+   "title": "Connolly & Begg — Database Systems, 6. baskı (Global Edition)",
+   "file": "resources/books/connolly-begg-database-systems-6th-global-edition.pdf"
+  },
+  {
+   "group": "Syllabus",
+   "title": "Bahar 2025 syllabus",
+   "file": "resources/syllabus/cse204-syllabus-spring-2025.pdf"
+  },
+  {
+   "group": "Syllabus",
+   "title": "Ders bilgi paketi",
+   "file": "resources/syllabus/cse204-course-catalog.pdf"
+  },
+  {
+   "group": "Notlar",
+   "title": "DreamHome örnek veritabanı (SQL)",
+   "file": "resources/notes/database-management/DreamHome/DreamHome.sql"
+  }
+ ],
+ "assignments": [
+  {
+   "title": "2025 Ödev 1 — CSV ile ders yönetimi",
+   "file": "assignments/2025/assignment-1/Instructions.md"
+  },
+  {
+   "title": "2025 Ödev 2 — Library veritabanı (SQL)",
+   "file": "assignments/2025/assignment-2/cse204-assignment-2.pdf"
+  },
+  {
+   "title": "2025 Grup projesi — 1. teslim",
+   "file": "assignments/projects/2024-2025/CSE204GroupProjectAssignment1.pdf"
+  },
+  {
+   "title": "2022 Ödev 1 — Bir sistemi analiz etme",
+   "file": "resources/archive/assignments-main/Assignment1/CSE204Assignment1.pdf"
+  },
+  {
+   "title": "2022 Ödev 2 — Hotel veritabanı",
+   "file": "resources/archive/assignments-main/Assignment2/CSE204Assignment02.pdf"
+  },
+  {
+   "title": "2022 Ödev 3 — Hotel veritabanı",
+   "file": "resources/archive/assignments-main/Assignment3/CSE204Assignment03.pdf"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_13_PhysicalDesign.pdf" target="_blank" rel="noopener noreferrer">Ders 13 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Fiziksel tasarım: derived data, index, güvenlik</h1>
+  <p class="lead">Mantıksal modeli seçilen DBMS’te hayata geçirmek: hesapla mı sakla mı, hangi sütuna index ve hangi adım nerede.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="adimlar" data-min="4">
+<h2>Adım 3’ten 8’e</h2>
+<ul><li><strong>3 · Translate:</strong> base relation’lar, derived data, general constraints</li><li><strong>4 · File organizations and indexes:</strong> transaction analizi, dosya düzeni, index, disk tahmini</li><li><strong>5 · User views</strong></li><li><strong>6 · Security mechanisms</strong></li><li><strong>7 · Controlled redundancy:</strong> gerekirse denormalizasyon</li><li><strong>8 · Monitor and tune</strong></li></ul>
+<p>Başlamadan önce hedef DBMS’i tanı: PK/FK/AK, <code>NOT NULL</code>, domain ve genel kısıtları destekliyor mu?</p>
+<div class="quiz" id="pd-step">
+  <p class="quiz__q">“Index seç”, “user view tasarla”, “güvenlik mekanizması tasarla”. Ortak aşama?</p>
+  <button class="quiz__opt" data-correct>Physical design<span class="why">Sırasıyla 4.3, 5 ve 6. adımlardır.</span></button>
+  <button class="quiz__opt">Logical design<span class="why">Logical design DBMS’ten bağımsızdır, index bilmez.</span></button>
+  <button class="quiz__opt">Conceptual design<span class="why">Orada yalnızca entity ve ilişkiler vardır.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="derived-data" data-min="6">
+<h2>Derived data: sakla mı, hesapla mı?</h2>
+<p><code>Staff.noOfProperties</code>, <code>PropertyForRent</code> tablosundan sayılabilir. GPA da notlardan ve kredilerden hesaplanabilir. İki seçenek var:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Sütun olarak sakla</th><th>Sorguda / view’da hesapla</th></tr></thead><tbody><tr><td>Okuma</td><td>Hızlı</td><td>Her seferinde hesap maliyeti</td></tr><tr><td>Yazma</td><td>Kaynak her değiştiğinde güncelle</td><td>Ek iş yok</td></tr><tr><td>Risk</td><td>Unutulan güncelleme → tutarsızlık</td><td>Yoğun sorguda yavaşlık</td></tr></tbody></table></div>
+<pre><code>-- 1. Sakla: her değişiklikte güncelle
+UPDATE Staff
+SET noOfProperties = (SELECT COUNT(*) FROM PropertyForRent p
+                      WHERE p.staffNo = Staff.staffNo);
+
+-- 2. Hesapla: view her zaman güncel
+CREATE VIEW StaffLoad AS
+SELECT s.staffNo, COUNT(p.propertyNo) AS noOfProperties
+FROM Staff s LEFT JOIN PropertyForRent p ON p.staffNo = s.staffNo
+GROUP BY s.staffNo;</code></pre>
+<div class="box box--rule"><span class="box__label">Kural · karar ölçütü</span><p>Saklama ve tutarlı tutma maliyetini her seferinde hesaplama maliyetiyle karşılaştır; performans kısıtını sağlayan <strong>ucuz</strong> olanı seç.</p></div>
+<div class="quiz" id="pd-derived">
+  <p class="quiz__q">Değer günde bir kez değişiyor, dakikada binlerce kez okunuyor ve hesabı pahalı. Daha mantıklı seçim?</p>
+  <button class="quiz__opt">Her sorguda hesaplamak<span class="why">Pahalı hesap binlerce kez tekrarlanır.</span></button>
+  <button class="quiz__opt" data-correct>Saklamak ve değişince güncellemek<span class="why">Güncelleme nadir, okuma sık: saklama maliyeti düşüktür.</span></button>
+  <button class="quiz__opt">Hiç göstermemek<span class="why">Gereksinimi karşılamaz.</span></button>
+</div>
+<div data-exam-ref="2021-final-q5"></div>
+<div data-exam-ref="2025-final-q12"></div>
+</section>
+
+<section class="lsec" id="index" data-min="7">
+<h2>Index: ne zaman işe yarar?</h2>
+<p>Index, kitabın arkasındaki dizin gibidir: aranan değerin yerini söyler, bütün sayfaları okumaktan kurtarır. Aşağıda 15 sıralı anahtarda aynı değeri iki yolla ara:</p>
+<div id="index-lab"></div>
+<div class="table-wrap"><table><thead><tr><th>Tür</th><th>Tanım</th></tr></thead><tbody><tr><td>Primary index</td><td>Dosya bir <strong>anahtar</strong> attribute’a göre sıralı</td></tr><tr><td>Clustering index</td><td>Dosya <strong>anahtar olmayan</strong> attribute’a göre sıralı</td></tr><tr><td>Secondary index</td><td>Dosyanın sıralama alanı dışındaki alana index; birden çok olabilir</td></tr></tbody></table></div>
+<p>Dosya fiziksel olarak tek düzende sıralanabildiğinden bir relation’ın ya primary ya da clustering index’i olur.</p>
+<div class="box box--rule"><span class="box__label">Kural · wish-list</span><p><strong>Ekle:</strong> sık erişilen FK; seçim, join, <code>ORDER BY</code>, <code>GROUP BY</code> sütunları; index-only plan sağlayanlar.</p><p><strong>Ekleme:</strong> küçük tablo; sık güncellenen sütun; satırların büyük bölümünü döndüren sorgu; uzun karakter dizileri.</p></div>
+<div class="box box--trap"><span class="box__label">Tuzak · index bedava değil</span><p>Her <code>INSERT</code>, <code>DELETE</code> ve ilgili <code>UPDATE</code> index’i de değiştirir; disk yeri ister ve optimizer’ın değerlendireceği seçenekleri artırır.</p></div>
+<div class="quiz" id="pd-index">
+  <p class="quiz__q">Hangisi index için en iyi adaydır?</p>
+  <button class="quiz__opt">20 satırlık <code>City</code> tablosunun <code>name</code> sütunu<span class="why">Küçük tabloyu baştan sona okumak zaten ucuzdur.</span></button>
+  <button class="quiz__opt">Her saniye değişen <code>stockCount</code><span class="why">Her güncelleme index’i de günceller.</span></button>
+  <button class="quiz__opt" data-correct>Milyon satırlık <code>Booking</code>’de sık join edilen <code>guestNo</code><span class="why">Büyük tablo, sık kullanılan foreign key.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="guvenlik" data-min="4">
+<h2>View ve güvenlik</h2>
+<p>Adım 5’te gereksinim aşamasında belirlenen user view’lar tasarlanır. Adım 6’da kullanıcıların istediği güvenlik uygulanır. SQL’deki araçlar: view ile gizleme, <code>GRANT</code> ile yetki.</p>
+<div class="box box--example"><span class="box__label">Örnek · 2025 finali</span><p>Rektör için öğrenci ve GPA listesi isteniyor. View hem hesabı saklar hem de temel tablolara doğrudan erişim gerektirmez.</p></div>
+<div data-exam-ref="2025-final-q14"></div>
+</section>
+
+</article>
+<script>
+(function () {
+  if (!window.Lab) return;
+  const host = document.getElementById("index-lab");
+  if (!host) return;
+  const keys = Array.from({ length: 15 }, (_, i) => 3 + i * 4), target = 47;
+  const scan = [], tree = [];
+  for (let i = 0; i < keys.length; i++) { scan.push(i); if (keys[i] === target) break; }
+  for (let lo = 0, hi = keys.length - 1; lo <= hi;) { const m = (lo + hi) >> 1; tree.push(m); if (keys[m] === target) break; if (keys[m] < target) lo = m + 1; else hi = m - 1; }
+  const frames = [{ caption: `Aranan anahtar: <strong>${target}</strong>.`, s: 0, t: 0 }];
+  for (let k = 1; k <= Math.max(scan.length, tree.length); k++) {
+    const t = Math.min(k, tree.length);
+    frames.push({ caption: `Adım ${k}: tarama ${keys[scan[k - 1]]} değerine baktı; index ${k <= tree.length ? `${keys[tree[k - 1]]} değerine baktı` : "aramayı çoktan bitirdi"}.`, s: k, t });
+  }
+  frames.push({ caption: `Tam tarama <strong>${scan.length}</strong>, sıralı index’te ikili arama <strong>${tree.length}</strong> karşılaştırma yaptı. Tablo büyüdükçe fark da büyür.`, s: scan.length, t: tree.length });
+  const row = (label, seen) => `<p>${label} · ${seen.length} karşılaştırma</p><p style="display:flex;flex-wrap:wrap;gap:4px">${keys.map((k, i) => `<span style="min-width:34px;text-align:center;padding:4px;border:1px solid var(--stone-300);border-radius:var(--radius-sm);${seen.includes(i) ? `background:var(--${k === target ? "ok-bg" : "bad-bg"})` : ""}">${k}</span>`).join("")}</p>`;
+  Lab.stepper(host, { title: "Tam tarama ve index", frames, interval: 900, render(f, i, stage) { stage.innerHTML = row("Tam tarama (heap)", scan.slice(0, f.s)) + row("Sıralı index (ikili arama)", tree.slice(0, f.t)); } });
+})();
+</script>

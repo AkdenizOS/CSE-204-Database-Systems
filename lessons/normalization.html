@@ -1,0 +1,99 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_09_Normalization.pdf" target="_blank" rel="noopener noreferrer">Ders 9 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Normalizasyon: UNF’den 3NF’ye</h1>
+  <p class="lead">Fonksiyonel bağımlılıkları bulmak, anahtarı seçmek ve vizenin en yüksek puanlı sorusunu adım adım çözmek.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="anomaliler" data-min="4">
+<h2>Neden bölüyoruz?</h2>
+<p><code>StaffBranch(staffNo, sName, position, salary, branchNo, bAddress)</code>: şube adresi, o şubedeki her personel için tekrar yazılıyor.</p>
+<div class="table-wrap"><table><thead><tr><th>Anomali</th><th>Ne olur?</th></tr></thead><tbody><tr><td>Insertion</td><td>Personeli olmayan yeni şube eklenemez (<code>staffNo</code> PK, null olamaz)</td></tr><tr><td>Deletion</td><td>Şubenin son personeli silinince şube bilgisi de kaybolur</td></tr><tr><td>Modification</td><td>Adres değişince bütün satırlar güncellenmeli; biri unutulursa veri tutarsızlaşır</td></tr></tbody></table></div>
+<div class="box box--rule"><span class="box__label">Kural · bölmenin iki şartı</span><p><strong>Lossless-join:</strong> parçalar birleşince orijinal tablo aynen geri gelir. <strong>Dependency preservation:</strong> orijinal kısıtlar parçalar üzerinde denetlenebilir.</p></div>
+<div class="quiz" id="nz-anom">
+  <p class="quiz__q">Bir dersi alan son öğrenci kaydını silince dersin adı da kayboldu. Hangi anomali?</p>
+  <button class="quiz__opt">Insertion<span class="why">Burada ekleme yok.</span></button>
+  <button class="quiz__opt" data-correct>Deletion<span class="why">İstenmeyen bilgi kaybı silme sırasında oldu.</span></button>
+  <button class="quiz__opt">Modification<span class="why">Bir değer değiştirilmedi, satır silindi.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="fd" data-min="6">
+<h2>Functional dependency</h2>
+<p>$A \rightarrow B$: her A değeri <strong>tam olarak bir</strong> B değeriyle eşleşir. Soldaki tarafa <strong>determinant</strong> denir.</p>
+<div class="table-wrap"><table><thead><tr><th>Tür</th><th>Tanım</th><th>Örnek</th></tr></thead><tbody><tr><td>Full</td><td>B, A’nın tamamına bağlı; hiçbir parçasına değil</td><td>$(\text{öğrenci}, \text{ders}) \rightarrow \text{not}$</td></tr><tr><td>Partial</td><td>B, bileşik anahtarın bir parçasına bağlı</td><td>$\text{ders} \rightarrow \text{dersAdı}$</td></tr><tr><td>Transitive</td><td>$A \rightarrow B$ ve $B \rightarrow C$ ise C, A’ya B üzerinden bağlı</td><td>$\text{staffNo} \rightarrow \text{branchNo} \rightarrow \text{bAddress}$</td></tr></tbody></table></div>
+<div class="box box--trap"><span class="box__label">Tuzak · örnek veri yanıltır</span><p>Slaytta örnek veriye göre <code>sName → staffNo</code> da doğru görünür; ama iki kişinin adı aynı olabilir. FD, <strong>her zaman</strong> geçerli olan anlamdan gelir, birkaç satırdan değil.</p></div>
+<div class="quiz" id="nz-partial">
+  <p class="quiz__q">PK = <code>(A, B)</code>. Hangisi <strong>partial</strong> dependency’dir?</p>
+  <button class="quiz__opt">$(A,B) \rightarrow C$<span class="why">Anahtarın tamamına bağlı: full.</span></button>
+  <button class="quiz__opt">$C \rightarrow D$<span class="why">Determinant anahtarın parçası değil: transitive adayı.</span></button>
+  <button class="quiz__opt" data-correct>$B \rightarrow E$<span class="why">E, bileşik anahtarın yalnızca bir parçasına bağlı.</span></button>
+</div>
+<div data-exam-ref="2025-vize-q1-4"></div>
+</section>
+
+<section class="lsec" id="normal-formlar" data-min="4">
+<h2>1NF, 2NF, 3NF</h2>
+<div class="table-wrap"><table><thead><tr><th>Form</th><th>Şart</th><th>Nasıl geçilir?</th></tr></thead><tbody><tr><td>UNF</td><td>Repeating group içerir</td><td>—</td></tr><tr><td>1NF</td><td>Her hücrede tek değer</td><td>Boşlukları doldur (<em>flattening</em>) ya da tekrarlayan grubu anahtarla birlikte ayır</td></tr><tr><td>2NF</td><td>1NF + partial dependency yok</td><td>Parçaya bağlı attribute’ları determinantıyla yeni tabloya taşı</td></tr><tr><td>3NF</td><td>2NF + transitive dependency yok</td><td>Aracı attribute’u ve ona bağlı olanları yeni tabloya taşı</td></tr></tbody></table></div>
+<div class="box box--intuition"><span class="box__label">Ezber cümlesi</span><p>Anahtar olmayan her attribute <strong>anahtara</strong> (1NF), <strong>anahtarın tamamına</strong> (2NF) ve <strong>yalnızca anahtara</strong> (3NF) bağlı olmalıdır.</p></div>
+<div class="quiz" id="nz-2nf">
+  <p class="quiz__q">Primary key tek sütunluysa 1NF bir tablo hakkında kesin ne söylenir?</p>
+  <button class="quiz__opt" data-correct>2NF’dir<span class="why">Tek sütunun öz parçası yoktur, partial dependency olamaz.</span></button>
+  <button class="quiz__opt">3NF’dir<span class="why">Transitive dependency hâlâ olabilir.</span></button>
+  <button class="quiz__opt">BCNF’dir<span class="why">Anahtar olmayan determinantlar olabilir.</span></button>
+</div>
+<div data-exam-ref="2025-vize-q8"></div>
+</section>
+
+<section class="lsec" id="adim-adim" data-min="9">
+<h2>Vize sorusunu birlikte çözelim</h2>
+<p>2018 ve 2023 vizelerindeki <code>ProjectMembers</code> verisi. 2023’teki sürüm gibi, bir çalışanın <strong>birden çok projede</strong> çalışabildiğini varsay. Tablolar aşağıda veriden hesaplanır.</p>
+<div id="norm-lab"></div>
+<div class="box box--example"><span class="box__label">Sonuç</span><p><code>Project(<u>A</u>, B, C*, E*)</code>, <code>Manager(<u>C</u>, D)</code>, <code>Company(<u>E</u>, F)</code>, <code>Employee(<u>G</u>, H, I)</code>, <code>EmpProj(<u>G*, A*</u>)</code>. Yıldız: foreign key.</p></div>
+<div class="box box--trap"><span class="box__label">Tuzak · varsayım anahtarı değiştirir</span><p>Çalışan yalnızca <strong>bir</strong> projede olabilseydi <code>G → A</code> olur, candidate key <code>G</code> kalır ve <code>EmpProj</code> yerine <code>Employee</code> içinde <code>A</code> foreign key’i yeterdi. 2023 vizesi iki durumu da sordu.</p></div>
+<div data-exam-ref="2018-vize-q4"></div>
+<div data-exam-ref="2023-vize-q14-15"></div>
+</section>
+
+<section class="lsec" id="butce-ornegi" data-min="5">
+<h2>2025 vizesi: bütçe tablosu</h2>
+<p>2025’te veri boş bırakılmış hücrelerle verildi (Year yalnızca ilk satırda yazıyor). Bu bir <strong>repeating group</strong> işaretidir: tablo UNF’dir. “Her hücrede tek değer var, 1NF” cevabı yanlış sayıldı.</p>
+<div data-exam-ref="2025-vize-q10-13"></div>
+<div data-exam-ref="2025-vize-q14"></div>
+<div data-exam-ref="2019-vize-s2"></div>
+</section>
+
+</article>
+<script>
+(function () {
+  if (!window.Lab) return;
+  const table = (head, rows, mark) => `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr${mark && mark(i) ? ` style="background:var(--${mark(i)})"` : ""}>${r.map((c) => `<td>${c === null ? "<em>null</em>" : c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+  const host = document.getElementById("norm-lab");
+  if (!host) return;
+  const cols = "ABCDEFGHI".split("");
+  const name = { A: "Project ID", B: "Project Name", C: "Manager ID", D: "Manager Name", E: "Company ID", F: "Company Name", G: "Employee ID", H: "Employee Name", I: "Hourly Rate" };
+  const proj = { PCS330: ["Database System", 621, "Joseph Ledet", 123, "AIU"], PCS201: ["Tax System", 456, "Can Muratoglu", 457, "Auburn"], PCS101: ["User Interface", 789, "Andy Bey", 457, "Auburn"] };
+  const emp = [["PCS330",331,"John Smith",19],["PCS330",332,"Kate Tucker",16],["PCS330",333,"Tim Wylie",23],["PCS201",334,"Jim Reynolds",15],["PCS201",335,"Mehmet Dogan",18],["PCS201",336,"Metin Gorur",22],["PCS101",337,"Levent Yilmaz",18],["PCS101",338,"Halit Oguztuzun",20],["PCS101",339,"Alice Smith",21]];
+  const rows = emp.map(([p, ...e]) => [p, ...proj[p], ...e]);
+  const head = (cs) => cs.map((c) => `${c}<br><small>${name[c]}</small>`);
+  function project(cs) {
+    const seen = new Set();
+    return rows.map((r) => cs.map((c) => r[cols.indexOf(c)])).filter((r) => { const k = JSON.stringify(r); return seen.has(k) ? false : seen.add(k); });
+  }
+  const rel = (title, cs) => { const d = project(cs); return `<p><strong>${title}</strong> · ${d.length} satır</p>` + table(head(cs), d); };
+  let last = null;
+  const unf = rows.map((r) => { const same = r[0] === last; last = r[0]; return r.map((v, i) => (same && i < 6 ? "" : v)); });
+  const cells = (list) => list.reduce((s, cs) => s + project(cs).length * cs.length, 0);
+  const n2 = ["ABCDEF", "GHI", "GA"].map((s) => s.split("")), n3 = ["ABCE", "CD", "EF", "GHI", "GA"].map((s) => s.split(""));
+  const frames = [
+    { caption: "<strong>UNF:</strong> proje bilgisi yalnızca ilk satırda; çalışanlar tekrarlayan grup.", html: () => table(head(cols), unf) },
+    { caption: `<strong>1NF:</strong> boşluklar dolduruldu. Anahtar (A, G). ${rows.length * cols.length} hücre.`, html: () => table(head(cols), rows) },
+    { caption: `<strong>2NF:</strong> partial dependency’ler ayrıldı: A → B,C,D,E,F ve G → H,I. ${cells(n2)} hücre.`, html: () => rel("Project", n2[0]) + rel("Employee", n2[1]) + rel("EmpProj", n2[2]) },
+    { caption: `<strong>3NF:</strong> transitive C → D ve E → F ayrıldı. Her bilgi tek yerde.`, html: () => rel("Project", n3[0]) + rel("Manager", n3[1]) + rel("Company", n3[2]) + rel("Employee", n3[3]) + rel("EmpProj", n3[4]) }
+  ];
+  Lab.stepper(host, { title: "ProjectMembers: UNF → 3NF", frames, interval: 3000, render(f, i, stage) { stage.innerHTML = f.html(); } });
+})();
+</script>

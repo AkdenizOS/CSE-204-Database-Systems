@@ -1,0 +1,61 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_06_DBDev.pdf" target="_blank" rel="noopener noreferrer">Ders 6 slaytı (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_07_DBAnalysis.pdf" target="_blank" rel="noopener noreferrer">Ders 7 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Veritabanı geliştirme ve bilgi toplama</h1>
+  <p class="lead">Yaşam döngüsünün aşamaları, kullanıcı görünümlerini yönetme yolları ve vizede tablo olarak sorulan fact-finding teknikleri.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="yasam-dongusu" data-min="5">
+<h2>Database system development lifecycle</h2>
+<p>1960’ların sonundaki <em>software crisis</em>, geciken ve bakımı zor projelerle ortaya çıktı. Başlıca nedenler: eksik gereksinim, uygun metodoloji olmaması ve tasarımın kötü parçalanması. Cevap, yapılandırılmış bir yaşam döngüsüdür:</p>
+<ol><li><strong>Database planning</strong>: mission statement ve mission objectives</li><li><strong>System definition</strong>: kapsam, sınırlar, user view’lar</li><li><strong>Requirements collection and analysis</strong></li><li><strong>Database design</strong>: conceptual → logical → physical</li><li><strong>DBMS selection</strong> <em>(optional)</em></li><li><strong>Application design</strong>: transaction ve arayüz; veritabanı tasarımıyla <em>paralel</em></li><li><strong>Prototyping</strong> <em>(optional)</em></li><li><strong>Implementation</strong></li><li><strong>Data conversion and loading</strong>: yalnızca eski sistemin yerini alıyorsa</li><li><strong>Testing</strong></li><li><strong>Operational maintenance</strong></li></ol>
+<div class="box box--rule"><span class="box__label">Kural · statement ve objective</span><p><strong>Mission statement</strong> uygulamanın ana amacını, <strong>mission objective</strong> veritabanının desteklemesi gereken tek bir görevi söyler. Örnek: “Ev bütçemizi yönetmek” statement’tır; “aylık harcamaları kategoriye göre raporlamak” objective’dir.</p></div>
+<div class="box box--trap"><span class="box__label">Tuzak · test neyi kanıtlar?</span><p>Test, hataların <strong>varlığını</strong> gösterebilir, yokluğunu gösteremez.</p></div>
+<div class="quiz" id="dd-optional">
+  <p class="quiz__q">Yaşam döngüsünde hangi ikili <strong>optional</strong> aşamadır?</p>
+  <button class="quiz__opt">Testing ve implementation<span class="why">İkisi de zorunlu aşamadır.</span></button>
+  <button class="quiz__opt" data-correct>DBMS selection ve prototyping<span class="why">Slaytta “(optional)” işaretli iki aşama bunlardır.</span></button>
+  <button class="quiz__opt">Database planning ve system definition<span class="why">Bunlar olmadan kapsam belli olmaz.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="user-views" data-min="4">
+<h2>User view’lar: centralized mi, view integration mı?</h2>
+<p><strong>User view</strong>, sistemden bir iş rolünün (Manager) veya uygulama alanının (stok) ne beklediğidir. Birden çok görünüm varsa üç yol vardır:</p>
+<div class="table-wrap"><table><thead><tr><th>Yaklaşım</th><th>Ne birleştirilir?</th><th>Ne zaman?</th></tr></thead><tbody><tr><td>Centralized</td><td><strong>Gereksinimler</strong> tek listede toplanır, tek model çizilir</td><td>Gereksinim aşamasında</td></tr><tr><td>View integration</td><td>Her görünüm için <strong>local data model</strong> çizilir, modeller sonra birleştirilir</td><td>Tasarım aşamasında</td></tr><tr><td>Combination</td><td>İkisinin karışımı</td><td>Bazı görünümler benzer, bazıları farklıysa</td></tr></tbody></table></div>
+<div class="quiz" id="dd-view">
+  <p class="quiz__q">“Şube” ve “personel” görünümleri ayrı ayrı modellenip mantıksal tasarımda birleştirildi. Yaklaşım?</p>
+  <button class="quiz__opt">Centralized<span class="why">Orada tek bir gereksinim listesi ve tek model olurdu.</span></button>
+  <button class="quiz__opt">Prototyping<span class="why">Bu, çalışan bir deneme modelidir.</span></button>
+  <button class="quiz__opt" data-correct>View integration<span class="why">Local modeller sonradan global modelde birleşir.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="fact-finding" data-min="6">
+<h2>Beş fact-finding tekniği</h2>
+<p>Slayttaki teknikler: <strong>examining documentation, interviewing, observing, research, questionnaires</strong>. En yoğun oldukları yer yaşam döngüsünün başıdır.</p>
+<div class="table-wrap"><table><thead><tr><th>Teknik</th><th>Avantaj</th><th>Dezavantaj</th></tr></thead><tbody><tr><td>Interviewing</td><td>Serbest cevap; soru görüşme sırasında uyarlanır; beden dili görülür</td><td>Zaman ve para ister; görüşmecinin iletişim becerisine ve katılımcının isteğine bağlı</td></tr><tr><td>Observation</td><td>Verinin doğruluğu denetlenir; işin tam olarak nasıl yapıldığı görülür</td><td>İnsan izlenince farklı davranabilir; farklı yoğunluktaki işler kaçırılabilir</td></tr><tr><td>Research</td><td>Hazır çözüm varsa zaman kazandırır; benzer sorunların çözümü görülür</td><td>Uygun kaynağa erişim ister; sorun başka yerde belgelenmemiş olabilir</td></tr><tr><td>Questionnaires</td><td>Çok kişiye ucuza ulaşılır; cevaplar hızla tablolaştırılır; gizlilik</td><td>Dönüş oranı düşük (%5–10 olabilir); yanlış anlaşılan soru düzeltilemez</td></tr></tbody></table></div>
+<div class="box box--intuition"><span class="box__label">Ezber yerine iki soru</span><p>“Karşımdaki kişiyi <em>görüyor muyum</em>?” ve “<em>Kaç kişiye</em> ulaşıyorum?” Görüşme ilkinde güçlü, ikincide zayıftır; anket tam tersidir.</p></div>
+<div class="quiz" id="dd-obs">
+  <p class="quiz__q">Kullanıcılar işi anlatamıyor ve toplanan verinin doğruluğundan şüpheleniyorsun. En uygun teknik?</p>
+  <button class="quiz__opt" data-correct>Observing the organization in operation<span class="why">Slaytta tam bu iki durum için önerilir.</span></button>
+  <button class="quiz__opt">Questionnaires<span class="why">Anlatamayan kullanıcı yazarak da anlatamaz.</span></button>
+  <button class="quiz__opt">Research<span class="why">Dış kaynaklar bu kurumdaki işleyişi göstermez.</span></button>
+</div>
+<div data-exam-ref="2018-vize-q2"></div>
+</section>
+
+<section class="lsec" id="da-dba" data-min="3">
+<h2>DA ve DBA</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Data Administrator (DA)</th><th>Database Administrator (DBA)</th></tr></thead><tbody><tr><td>Yönettiği</td><td>Kurumsal <strong>veri</strong></td><td>Kurumsal <strong>veritabanı</strong></td></tr><tr><td>Yaşam döngüsü</td><td>Erken aşamalar</td><td>Geç aşamalar</td></tr><tr><td>İşleri</td><td>Planlama, standartlar, politikalar, conceptual ve logical design</td><td>Physical design, implementation, güvenlik ve bütünlük, performans izleme</td></tr></tbody></table></div>
+<div class="quiz" id="dd-dba">
+  <p class="quiz__q">Yavaşlayan bir tabloya index eklemek kimin işidir?</p>
+  <button class="quiz__opt">Data Administrator<span class="why">DA politika ve kavramsal tasarımla ilgilenir.</span></button>
+  <button class="quiz__opt">Son kullanıcı<span class="why">Kullanıcı yalnızca yavaşlığı bildirir.</span></button>
+  <button class="quiz__opt" data-correct>Database Administrator<span class="why">Fiziksel tasarım ve performans DBA’in alanıdır.</span></button>
+</div>
+</section>
+
+</article>

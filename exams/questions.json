@@ -1,0 +1,2014 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/questions.schema.json",
+ "version": 2,
+ "groups": [
+  {
+   "id": "vize-2025",
+   "title": "2025 Vizesi (18 Nisan 2025)",
+   "note": "Bütçe veritabanı: bağımlılıklar, hatalı ER modeli ve SQL",
+   "exam": "vize",
+   "primary": true
+  },
+  {
+   "id": "vize-2023",
+   "title": "2023 Vizesi",
+   "note": "Fan ve chasm trap, candidate key",
+   "exam": "vize"
+  },
+  {
+   "id": "vize-2019",
+   "title": "2019 Vizesi",
+   "note": "Tanımlar, 3NF, DDL ve SQL; çözümlü",
+   "exam": "vize"
+  },
+  {
+   "id": "vize-2018",
+   "title": "2018 Vizesi",
+   "note": "Tanımlar, tuzaklar, ProjectMembers, SQL; çözümlü",
+   "exam": "vize"
+  },
+  {
+   "id": "final-2025",
+   "title": "2025 Finali",
+   "note": "Öğrenci kayıt sistemi üzerinde SQL",
+   "exam": "final",
+   "primary": true
+  },
+  {
+   "id": "final-tarihsiz",
+   "title": "Final (tarihsiz)",
+   "note": "Tasarım aşamaları, ER → tablo eşleme; dönem kâğıtta yazmıyor",
+   "exam": "final"
+  },
+  {
+   "id": "final-2021",
+   "title": "2021 Finali",
+   "note": "Film veritabanı: tasarım, derived data, birleştirme",
+   "exam": "final"
+  },
+  {
+   "id": "quizler",
+   "title": "Quizler (2023 ve 2025)",
+   "note": "SQL sözcükleri, sorgu kurma, ER okuma",
+   "exam": "quiz"
+  },
+  {
+   "id": "alistirma",
+   "title": "Alıştırma (çıkmış soru değildir)",
+   "note": "Ders slaytlarına dayanan, AkdenizOS tarafından yazılmış kavram soruları",
+   "exam": "practice"
+  }
+ ],
+ "topics": [
+  {
+   "id": "relational-model",
+   "title": "İlişkisel model, anahtarlar, bütünlük",
+   "category": "Vize konuları",
+   "lesson": "relational-model"
+  },
+  {
+   "id": "sql-select",
+   "title": "SELECT, filtreleme, gruplama",
+   "category": "Vize konuları",
+   "lesson": "sql-select"
+  },
+  {
+   "id": "sql-joins",
+   "title": "Join, alt sorgu, küme işlemleri",
+   "category": "Vize konuları",
+   "lesson": "sql-joins"
+  },
+  {
+   "id": "sql-ddl-dml",
+   "title": "DML, DDL, view, yetki",
+   "category": "Vize konuları",
+   "lesson": "sql-ddl-dml"
+  },
+  {
+   "id": "db-development",
+   "title": "Yaşam döngüsü ve fact-finding",
+   "category": "Vize konuları",
+   "lesson": "db-development"
+  },
+  {
+   "id": "er-modeling",
+   "title": "ER, fan / chasm trap, EER",
+   "category": "Vize konuları",
+   "lesson": "er-modeling"
+  },
+  {
+   "id": "normalization",
+   "title": "UNF → 3NF",
+   "category": "Vize konuları",
+   "lesson": "normalization"
+  },
+  {
+   "id": "advanced-normalization",
+   "title": "Closure, BCNF, 4NF, 5NF",
+   "category": "Final konuları",
+   "lesson": "advanced-normalization"
+  },
+  {
+   "id": "logical-design",
+   "title": "Kavramsal ve mantıksal tasarım",
+   "category": "Final konuları",
+   "lesson": "logical-design"
+  },
+  {
+   "id": "physical-design",
+   "title": "Fiziksel tasarım",
+   "category": "Final konuları",
+   "lesson": "physical-design"
+  }
+ ],
+ "papers": [
+  {
+   "id": "2025-midterm",
+   "title": "2025 Bahar Vizesi (18 Nisan 2025)",
+   "term": "2024-2025",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2025-midterm.pdf",
+   "note": "ÖYS deneme incelemesi; bir öğrencinin cevapları ve notu da görünür. Doğru kabul etmeden önce puanlara bak."
+  },
+  {
+   "id": "2025-midterm-copy",
+   "title": "2025 Bahar Vizesi (aynı dosyanın ikinci kopyası)",
+   "term": "2024-2025",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2025-midterm-copy.pdf",
+   "note": "2025-midterm.pdf ile bire bir aynı"
+  },
+  {
+   "id": "2025-midterm-blank",
+   "title": "2025 Bahar Vizesi (boş soru listesi)",
+   "term": "2024-2025",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2025-midterm-blank.pdf",
+   "note": "Öğrenci tarafından yeniden dizilmiş; bütçe verisi ve ER görseli yok"
+  },
+  {
+   "id": "2025-midterm-review",
+   "title": "2025 Vize bilgilendirme slaytı",
+   "term": "2024-2025",
+   "exam": "other",
+   "file": "exams/archive/midterm/2025-midterm-review.pdf",
+   "note": "Kapsam ve format; PPTX sürümü aynı klasörde"
+  },
+  {
+   "id": "2025-midterm-review-pptx",
+   "title": "2025 Vize bilgilendirme slaytı (PPTX)",
+   "term": "2024-2025",
+   "exam": "other",
+   "file": "exams/archive/midterm/2025-midterm-review.pptx"
+  },
+  {
+   "id": "2023-midterm",
+   "title": "2023 Bahar Vizesi (ekran görüntüleri, PDF)",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm.pdf",
+   "note": "Microsoft Forms ekranları; işaretli cevaplar öğrenciye ait"
+  },
+  {
+   "id": "2023-midterm-photos",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 1/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0001.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0002",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 2/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0002.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0003",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 3/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0003.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0004",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 4/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0004.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0005",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 5/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0005.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0006",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 6/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0006.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0007",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 7/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0007.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0008",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 8/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0008.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0009",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 9/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0009.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0010",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 10/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0010.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0011",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 11/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0011.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0012",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 12/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0012.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0013",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 13/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0013.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0014",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 14/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0014.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0015",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 15/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0015.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0016",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 16/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0016.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0017",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 17/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0017.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0018",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 18/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0018.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0019",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 19/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0019.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0020",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 20/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0020.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-0021",
+   "title": "2023 Bahar Vizesi (21 fotoğraf) · 21/21",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos/IMG-20240420-WA0021.jpg"
+  },
+  {
+   "id": "2023-midterm-photos-selected",
+   "title": "2023 Bahar Vizesi (seçilmiş 7 fotoğraf) · 1/7",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos-selected/IMG-20240420-WA0001.jpg",
+   "note": "Kaynak klasörün adı “23-24” idi, ancak ekranlarda “Spring 2023” yazıyor; 21 fotoğraflık setin alt kümesi"
+  },
+  {
+   "id": "2023-midterm-photos-selected-0004",
+   "title": "2023 Bahar Vizesi (seçilmiş 7 fotoğraf) · 2/7",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos-selected/IMG-20240420-WA0004.jpg",
+   "note": "Kaynak klasörün adı “23-24” idi, ancak ekranlarda “Spring 2023” yazıyor; 21 fotoğraflık setin alt kümesi"
+  },
+  {
+   "id": "2023-midterm-photos-selected-0005",
+   "title": "2023 Bahar Vizesi (seçilmiş 7 fotoğraf) · 3/7",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos-selected/IMG-20240420-WA0005.jpg",
+   "note": "Kaynak klasörün adı “23-24” idi, ancak ekranlarda “Spring 2023” yazıyor; 21 fotoğraflık setin alt kümesi"
+  },
+  {
+   "id": "2023-midterm-photos-selected-0007",
+   "title": "2023 Bahar Vizesi (seçilmiş 7 fotoğraf) · 4/7",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos-selected/IMG-20240420-WA0007.jpg",
+   "note": "Kaynak klasörün adı “23-24” idi, ancak ekranlarda “Spring 2023” yazıyor; 21 fotoğraflık setin alt kümesi"
+  },
+  {
+   "id": "2023-midterm-photos-selected-0009",
+   "title": "2023 Bahar Vizesi (seçilmiş 7 fotoğraf) · 5/7",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos-selected/IMG-20240420-WA0009.jpg",
+   "note": "Kaynak klasörün adı “23-24” idi, ancak ekranlarda “Spring 2023” yazıyor; 21 fotoğraflık setin alt kümesi"
+  },
+  {
+   "id": "2023-midterm-photos-selected-0016",
+   "title": "2023 Bahar Vizesi (seçilmiş 7 fotoğraf) · 6/7",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos-selected/IMG-20240420-WA0016.jpg",
+   "note": "Kaynak klasörün adı “23-24” idi, ancak ekranlarda “Spring 2023” yazıyor; 21 fotoğraflık setin alt kümesi"
+  },
+  {
+   "id": "2023-midterm-photos-selected-0017",
+   "title": "2023 Bahar Vizesi (seçilmiş 7 fotoğraf) · 7/7",
+   "term": "2022-2023",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023-midterm-photos-selected/IMG-20240420-WA0017.jpg",
+   "note": "Kaynak klasörün adı “23-24” idi, ancak ekranlarda “Spring 2023” yazıyor; 21 fotoğraflık setin alt kümesi"
+  },
+  {
+   "id": "2022-midterm-review",
+   "title": "2022 Vize bilgilendirme slaytı",
+   "term": "2021-2022",
+   "exam": "other",
+   "file": "exams/archive/midterm/2022-midterm-review.pptx"
+  },
+  {
+   "id": "2019-midterm",
+   "title": "2019 Vizesi",
+   "term": "2018-2019",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2019-midterm.pdf",
+   "solutionFile": "exams/archive/midterm/2019-midterm-solution.pdf"
+  },
+  {
+   "id": "midterm-example",
+   "title": "Örnek vize (2019 vizesiyle aynı)",
+   "exam": "vize",
+   "file": "exams/archive/midterm/midterm-example.pdf",
+   "solutionFile": "exams/archive/midterm/midterm-example-solution.pdf",
+   "note": "Hocanın “örnek sınav” adıyla paylaştığı dosya; 2019-midterm.pdf ile bire bir aynı"
+  },
+  {
+   "id": "2018-midterm",
+   "title": "2018 Vizesi",
+   "term": "2017-2018",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2018-midterm.pdf",
+   "solutionFile": "exams/archive/midterm/2018-midterm-solution.pdf"
+  },
+  {
+   "id": "2025-final",
+   "title": "2025 Bahar Finali (soru metinleri)",
+   "term": "2024-2025",
+   "exam": "final",
+   "file": "exams/archive/final/2025-final.pdf",
+   "note": "21 soru; kaynak ekranlar ve ER görselleri dosyada yok"
+  },
+  {
+   "id": "2025-final-review",
+   "title": "2025 Final bilgilendirme slaytı",
+   "term": "2024-2025",
+   "exam": "other",
+   "file": "exams/archive/final/2025-final-review.pptx"
+  },
+  {
+   "id": "undated-final-35q",
+   "title": "Final (tarihsiz, 35 soru, ekranda “Fall 2023”)",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q.pdf",
+   "note": "Microsoft Forms çıktısı; 1. soru eksik. Dönem kâğıtta yazmıyor."
+  },
+  {
+   "id": "undated-final-35q-screenshots",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 1/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-01.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-2",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 2/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-02.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-3",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 3/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-03.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-4",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 4/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-04.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-5",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 5/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-05.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-6",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 6/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-06.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-7",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 7/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-07.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-8",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 8/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-08.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-9",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 9/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-09.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-10",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 10/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-10.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-11",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 11/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-11.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-12",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 12/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-12.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-13",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 13/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-13.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-14",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 14/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-14.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-15",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 15/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-15.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-16",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 16/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-16.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-17",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 17/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-17.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-18",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 18/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-18.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-19",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 19/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-19.png"
+  },
+  {
+   "id": "undated-final-35q-screenshots-20",
+   "title": "Final (tarihsiz, 35 soru, 20 ekran görüntüsü) · 20/20",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-35q-screenshots/image-20.png"
+  },
+  {
+   "id": "undated-final-28q",
+   "title": "Final (tarihsiz, 28 soru, ekranda “Fall 2021”)",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q.pdf",
+   "note": "DİKKAT: klasördeki Readme.txt, bazı cevapların bilerek yanlış girildiğini söylüyor. Cevap anahtarına güvenme."
+  },
+  {
+   "id": "undated-final-28q-screenshots",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 1/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/1.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-2",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 2/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/2.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-3",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 3/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/3.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-4",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 4/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/4.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-5",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 5/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/5.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-6",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 6/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/6.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-7",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 7/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/7.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-8",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 8/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/8.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-9",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 9/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/9.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-10",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 10/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/10.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "undated-final-28q-screenshots-11",
+   "title": "Final (tarihsiz, 28 soru, 11 ekran görüntüsü) · 11/11",
+   "exam": "final",
+   "file": "exams/archive/final/undated-final-28q-screenshots/11.PNG",
+   "note": "Cevap uyarısı bu görsel için de geçerlidir."
+  },
+  {
+   "id": "2022-final-review",
+   "title": "2022 Final bilgilendirme slaytı",
+   "term": "2021-2022",
+   "exam": "other",
+   "file": "exams/archive/final/2022-final-review.pptx"
+  },
+  {
+   "id": "2021-final",
+   "title": "2021 Finali",
+   "term": "2020-2021",
+   "exam": "final",
+   "file": "exams/archive/final/2021-final.pdf",
+   "solutionFile": "exams/archive/final/2021-final-solution.pdf"
+  },
+  {
+   "id": "2021-final-solution-copy",
+   "title": "2021 Finali çözümü (ikinci kopya)",
+   "term": "2020-2021",
+   "exam": "final",
+   "file": "exams/archive/final/2021-final-solution-copy.pdf",
+   "note": "2021-final-solution.pdf ile bire bir aynı"
+  },
+  {
+   "id": "final-example",
+   "title": "Örnek final (2021 finaliyle aynı)",
+   "exam": "final",
+   "file": "exams/archive/final/final-example.pdf",
+   "solutionFile": "exams/archive/final/final-example-solution.pdf",
+   "note": "2021-final.pdf ile bire bir aynı"
+  },
+  {
+   "id": "2025-quiz-1",
+   "title": "2025 Quiz 1 (6 Mart 2025)",
+   "term": "2024-2025",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2025-quiz-1.pdf",
+   "note": "Notlandırılmış öğrenci kâğıdı"
+  },
+  {
+   "id": "2023-quizzes",
+   "title": "2023 Quiz 1 ve Quiz 2 (PDF derlemesi)",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quizzes.pdf"
+  },
+  {
+   "id": "2023-quiz-photos",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 1/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-01.jpg"
+  },
+  {
+   "id": "2023-quiz-photos-2",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 2/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-02.jpg"
+  },
+  {
+   "id": "2023-quiz-photos-3",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 3/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-03.jpg"
+  },
+  {
+   "id": "2023-quiz-photos-4",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 4/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-04.jpg"
+  },
+  {
+   "id": "2023-quiz-photos-5",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 5/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-05.jpg"
+  },
+  {
+   "id": "2023-quiz-photos-6",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 6/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-06.jpg"
+  },
+  {
+   "id": "2023-quiz-photos-7",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 7/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-07.jpg"
+  },
+  {
+   "id": "2023-quiz-photos-8",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 8/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-08.jpg"
+  },
+  {
+   "id": "2023-quiz-photos-9",
+   "title": "2023 Quiz 1 ve Quiz 2 (fotoğraflar) · 9/9",
+   "term": "2022-2023",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/2023-quiz-photos/image-09.jpg"
+  },
+  {
+   "id": "quiz-1-discussion",
+   "title": "Quiz 1 tartışma slaytı (Hotel sorguları)",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/quiz-1-discussion.pptx"
+  },
+  {
+   "id": "quiz-2-discussion",
+   "title": "Quiz 2 tartışma slaytı (ER modelleme)",
+   "exam": "quiz",
+   "file": "exams/archive/quiz/quiz-2-discussion.pptx"
+  },
+  {
+   "id": "normalization-worksheet",
+   "title": "3NF çalışma kâğıdı ve olası çözümler",
+   "exam": "practice",
+   "file": "exams/archive/practice/normalization-worksheet.pdf"
+  }
+ ],
+ "questions": [
+  {
+   "id": "2018-vize-q1",
+   "type": "open",
+   "group": "vize-2018",
+   "topics": [
+    "relational-model",
+    "er-modeling",
+    "normalization"
+   ],
+   "exam": "vize",
+   "label": "2018 Vizesi · Q1",
+   "number": "Q1",
+   "points": 18,
+   "lang": "en",
+   "paper": "exams/archive/midterm/2018-midterm.pdf#page=1",
+   "summary": "Altı temel terimin tanımı",
+   "stemHtml": "<p>Give a simple definition or an example for the following terms:</p><ol><li>Referential Integrity</li><li>Primary Key</li><li>Foreign Key</li><li>Candidate Key</li><li>Strong and Weak Entity Type</li><li>Functional Dependency</li></ol>",
+   "solutionHtml": "<ol><li>FK değeri, ana tablodaki bir candidate key ile eşleşir ya da tamamen null’dır.</li><li>Tuple’ları ayırt etmek için seçilen candidate key; null olamaz.</li><li>Başka (veya aynı) relation’ın candidate key’ine karşılık gelen attribute(lar).</li><li>Hiçbir öz alt kümesi superkey olmayan superkey.</li><li>Strong entity başka entity’ye bağlı olmadan vardır; weak entity varlığı için başka bir entity’ye bağlıdır.</li><li>A → B: her A değeri tam olarak bir B değeriyle eşleşir.</li></ol>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı.",
+   "ref": "CSE 204 · 2018 Vizesi · Q1"
+  },
+  {
+   "id": "2018-vize-q2",
+   "type": "open",
+   "group": "vize-2018",
+   "topics": [
+    "db-development"
+   ],
+   "exam": "vize",
+   "label": "2018 Vizesi · Q2",
+   "number": "Q2",
+   "points": 32,
+   "lang": "en",
+   "paper": "exams/archive/midterm/2018-midterm.pdf#page=1",
+   "summary": "İki fact-finding tekniği, 2’şer avantaj ve dezavantaj",
+   "stemHtml": "<p>List 2 fact-finding techniques discussed in the class. For each, give 2 advantages and 2 disadvantages of this technique.</p>",
+   "solutionHtml": "<div class=\"table-wrap\"><table><thead><tr><th>Technique</th><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Interviewing</td><td>Serbest cevap alınır; soru görüşme sırasında uyarlanabilir</td><td>Zaman alır ve pahalıdır; görüşmecinin iletişim becerisine bağlıdır</td></tr><tr><td>Questionnaires</td><td>Çok kişiden ucuza veri toplanır; cevaplar hızla analiz edilir</td><td>Dönüş oranı düşük olabilir; yanlış anlaşılan soru düzeltilemez</td></tr></tbody></table></div>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı. Aynı soru 2023 Quiz 2’de de çıktı.",
+   "ref": "CSE 204 · 2018 Vizesi · Q2"
+  },
+  {
+   "id": "2018-vize-q3-1",
+   "type": "open",
+   "group": "vize-2018",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "vize",
+   "label": "2018 Vizesi · Q3.1",
+   "number": "Q3.1",
+   "lang": "en",
+   "image": "exams/crops/2018-midterm-q3-1.webp",
+   "imageWidth": 835,
+   "imageHeight": 95,
+   "imageAlt": "Company Employs Employee Oversees Contract ER diyagramı",
+   "paper": "exams/archive/midterm/2018-midterm.pdf#page=2",
+   "summary": "Company – Employee – Contract: chasm trap",
+   "stemHtml": "<p>In this example, a company employs employees. When the company is awarded a contract, they will need to determine and assign an employee to oversee it. Hint: What if a contract has been awarded, but not yet assigned to an employee? Note the trap (Fan / Chasm), the potential problem, and draw a new E-R diagram with the trap removed.</p>",
+   "hints": [
+    "Employee–Contract ilişkisine her sözleşme katılmak zorunda mı?"
+   ],
+   "solutionHtml": "<p><strong>Chasm trap.</strong> Sözleşme henüz bir çalışana atanmadıysa hangi şirkete ait olduğu bilinemez.</p><p><strong>Düzeltme:</strong> <code>Company Owns Contract</code> ilişkisini doğrudan ekle; diğer iki ilişki kalır.</p>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır.",
+   "ref": "CSE 204 · 2018 Vizesi · Q3.1"
+  },
+  {
+   "id": "2018-vize-q3-2",
+   "type": "open",
+   "group": "vize-2018",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "vize",
+   "label": "2018 Vizesi · Q3.2",
+   "number": "Q3.2",
+   "lang": "en",
+   "image": "exams/crops/2018-midterm-q3-2.webp",
+   "imageWidth": 788,
+   "imageHeight": 93,
+   "imageAlt": "Department ortada: Employs Instructor, Offers Course",
+   "paper": "exams/archive/midterm/2018-midterm.pdf#page=2",
+   "summary": "Instructor – Department – Course: fan trap",
+   "stemHtml": "<p>In this example, a university department employs instructors to teach the courses it offers. Hint: How can we determine which course(s) an instructor teaches? Note the trap, the potential problem, and draw a new E-R diagram with the trap removed.</p>",
+   "solutionHtml": "<p><strong>Fan trap.</strong> Hangi dersi hangi hocanın verdiği bilinemez; department’tan iki yana 1:* açılıyor.</p><p><strong>Düzeltme:</strong> <code>Department Employs Instructor Teaches Course</code>.</p>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır.",
+   "ref": "CSE 204 · 2018 Vizesi · Q3.2"
+  },
+  {
+   "id": "2018-vize-q4",
+   "type": "open",
+   "group": "vize-2018",
+   "topics": [
+    "normalization"
+   ],
+   "exam": "vize",
+   "label": "2018 Vizesi · Q4",
+   "number": "Q4",
+   "points": 40,
+   "lang": "en",
+   "image": "exams/crops/2018-midterm-q4.webp",
+   "imageWidth": 1066,
+   "imageHeight": 416,
+   "imageAlt": "ProjectMembers tablosu, A–I sütunları",
+   "paper": "exams/archive/midterm/2018-midterm.pdf#page=3",
+   "summary": "ProjectMembers tablosunu 3NF’ye getir",
+   "stemHtml": "<p>Beginning with the following un-normalized dataset in a relation called ProjectMembers, produce a 3NF version of the database with the same data. You must show the following:</p><ol><li>Identify a Candidate Key for the ProjectMembers relation</li><li>Functional dependencies</li><li>Identify transitive dependencies that exist</li><li>Identify any Candidate Keys, Primary Keys, and Foreign Keys in your final 3NF relations</li></ol>",
+   "solutionHtml": "<ol><li>Employee ID (G)</li><li>A → B,C,D,E,F; C → D,E,F; E → F; G → A,B,C,D,E,F,H,I</li><li>A → C ve C → D; A → E ve E → F</li><li>Aşağıdaki tablolar</li></ol><div class=\"table-wrap\"><table><thead><tr><th>Relation</th><th>PK</th><th>FK</th></tr></thead><tbody><tr><td>Project(A, B, C, E)</td><td>A</td><td>C → Manager, E → Company</td></tr><tr><td>Manager(C, D)</td><td>C</td><td>–</td></tr><tr><td>Company(E, F)</td><td>E</td><td>–</td></tr><tr><td>Employee(G, H, I)</td><td>G</td><td>–</td></tr><tr><td>EmpProj(G, A)</td><td>(G, A)</td><td>G → Employee, A → Project</td></tr></tbody></table></div>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır. Anahtar candidate key’i G alırken EmpProj tablosunu da kuruyor: bu tablo, bir çalışanın birden çok projede yer almasına izin verir ve Q6.5 için gereklidir.",
+   "ref": "CSE 204 · 2018 Vizesi · Q4"
+  },
+  {
+   "id": "2018-vize-q6-select",
+   "type": "open",
+   "group": "vize-2018",
+   "topics": [
+    "sql-joins",
+    "sql-select"
+   ],
+   "exam": "vize",
+   "label": "2018 Vizesi · Q6 (1, 2, 8)",
+   "number": "Q6",
+   "lang": "en",
+   "paper": "exams/archive/midterm/2018-midterm.pdf#page=4",
+   "summary": "Sayma, dört tablolu join ve en yüksek ortalama",
+   "stemHtml": "<p>Using the 3NF database you produced in the previous questions, produce SQL queries to do the following:</p><ul><li>(1) Identify how many employees work on Project PCS101.</li><li>(2) Identify how many employees work for Auburn and have an hourly rate more than 20.</li><li>(8) Create a view that gives the Project ID, Project Name, and Manager Name for the project with the greatest average hourly rate.</li></ul>",
+   "solutionHtml": "<pre><code>-- (1)  → 3\nSELECT COUNT(*) AS NumEmployees FROM EmpProj WHERE ProjID = 'PCS101';\n\n-- (2)  → 2\nSELECT COUNT(DISTINCT e.ID) AS NumEmployees\nFROM Employee e, EmpProj ep, Project p, Company c\nWHERE e.ID = ep.EmpID AND ep.ProjID = p.ID AND p.CompanyID = c.ID\n  AND c.Name = 'Auburn' AND e.HourlyRate &gt; 20;\n\n-- (8)  → PCS101, User Interface, Andy Bey\nCREATE VIEW TopProject AS\nSELECT p.ID, p.Name AS ProjectName, m.Name AS ManagerName\nFROM Project p\nJOIN Manager m   ON m.ID = p.ManagerID\nJOIN EmpProj ep  ON ep.ProjID = p.ID\nJOIN Employee e  ON e.ID = ep.EmpID\nGROUP BY p.ID, p.Name, m.Name\nHAVING AVG(e.HourlyRate) = (\n  SELECT MAX(avgRate)\n  FROM (SELECT AVG(e2.HourlyRate) AS avgRate\n        FROM EmpProj ep2 JOIN Employee e2 ON e2.ID = ep2.EmpID\n        GROUP BY ep2.ProjID) AS rates);</code></pre>",
+   "note": "(1) ve (2) hocanın anahtarıyla aynı mantıkta; (2)’de iki projede çalışan bir kez sayılsın diye DISTINCT eklendi. (8) anahtardaki sorgunun kısaltılmış eşdeğeri. Sonuçlar sınav verisi üzerinde çalıştırılarak doğrulandı.",
+   "ref": "CSE 204 · 2018 Vizesi · Q6 (1, 2, 8)"
+  },
+  {
+   "id": "2018-vize-q6-dml",
+   "type": "open",
+   "group": "vize-2018",
+   "topics": [
+    "sql-ddl-dml"
+   ],
+   "exam": "vize",
+   "label": "2018 Vizesi · Q6 (3–7)",
+   "number": "Q6",
+   "lang": "en",
+   "paper": "exams/archive/midterm/2018-midterm.pdf#page=4",
+   "summary": "UPDATE, DELETE, INSERT ve GRANT",
+   "stemHtml": "<p>Using the 3NF database, produce SQL queries to do the following:</p><ul><li>(3) Move Levent Yilmaz from his current project to the “Tax System” project.</li><li>(4) Remove John Smith from the Company AIU and his current project.</li><li>(5) Add Mehmet Dogan to the User Interface Project (do not remove him from the Tax System Project).</li><li>(6) Give privilege to select from one of your tables to all users.</li><li>(7) Give privilege to remove records from one of your tables to a role called “Supervisor”. Allow Supervisors to give this privilege to others.</li></ul>",
+   "solutionHtml": "<pre><code>UPDATE EmpProj SET ProjID = 'PCS201' WHERE EmpID = 337;             -- (3)\nDELETE FROM EmpProj WHERE EmpID = 331;                              -- (4)\nINSERT INTO EmpProj VALUES (335, 'PCS101');                         -- (5)\nGRANT SELECT ON Project TO PUBLIC;                                  -- (6)\nGRANT DELETE ON Company TO Supervisor WITH GRANT OPTION;            -- (7)</code></pre>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır.",
+   "ref": "CSE 204 · 2018 Vizesi · Q6 (3–7)"
+  },
+  {
+   "id": "2019-vize-s1",
+   "type": "open",
+   "group": "vize-2019",
+   "topics": [
+    "relational-model",
+    "er-modeling"
+   ],
+   "exam": "vize",
+   "label": "2019 Vizesi · S1",
+   "number": "S1",
+   "points": 20,
+   "lang": "en",
+   "paper": "exams/archive/midterm/2019-midterm.pdf#page=1",
+   "summary": "On kavramın kısa tanımı",
+   "stemHtml": "<p>Give a simple definition or an example for the following terms/concepts, in your own words:</p><ol><li>Referential Integrity</li><li>Primary Key</li><li>Foreign Key</li><li>Null</li><li>View</li><li>Strong and Weak Entity Type</li><li>Fan Trap</li><li>Chasm Trap</li><li>Base Relation</li><li>Difference between Functional Dependency and Full Functional Dependency</li></ol>",
+   "solutionHtml": "<ol><li>FK sütunundaki değer, ilişkili tablonun PK’sinde de bulunmalıdır.</li><li>Satırın benzersiz tanımlayıcısı; hiçbir alt kümesi benzersiz değildir.</li><li>Başka tablonun PK’siyle ilişkiyi temsil eden sütun.</li><li>Verinin yokluğu; 0, boşluk veya False değildir.</li><li>Veriyi bir sorgu üzerinden gösteren dinamik, tablo benzeri yapı.</li><li>Strong başka entity’ye bağlı değildir; weak bağlıdır.</li><li>Bir entity iki entity’yle “çok” ilişkisindedir; uçtakiler birbirini bulamaz.</li><li>Katılım zorunlu olmadığından bazı satırların üçüncü entity’deki karşılığı bulunamaz.</li><li>Veritabanındaki gerçek tablo.</li><li>FD’de determinant başka sütunları belirler; full FD’de determinantın hiçbir alt kümesi tek başına belirlemez.</li></ol>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır.",
+   "ref": "CSE 204 · 2019 Vizesi · S1"
+  },
+  {
+   "id": "2019-vize-s2",
+   "type": "open",
+   "group": "vize-2019",
+   "topics": [
+    "normalization"
+   ],
+   "exam": "vize",
+   "label": "2019 Vizesi · S2",
+   "number": "S2",
+   "points": 20,
+   "lang": "en",
+   "image": "exams/crops/2019-midterm-s2.webp",
+   "imageWidth": 1097,
+   "imageHeight": 794,
+   "imageAlt": "DepartmentCourse tablosu, A–J sütunları",
+   "paper": "exams/archive/midterm/2019-midterm.pdf#page=2",
+   "summary": "DepartmentCourse tablosunu 3NF’ye getir",
+   "stemHtml": "<p>Beginning with the following un-normalized dataset in a relation called DepartmentCourse, produce a 3NF version of the database. Show: a candidate key, functional dependencies, partial dependencies, transitive dependencies, and the PKs and FKs of the final 3NF relations.</p>",
+   "solutionHtml": "<ul><li><strong>Candidate key:</strong> (D, E, G); tek veya iki sütunlu seçenek yok.</li><li><strong>FD:</strong> A → B; D → C; E → F, J; I → H; E,G → H, I</li><li><strong>Partial:</strong> determinantı yalnızca D, E, G veya ikisi olan her FD</li><li><strong>Transitive:</strong> E,G → I ve I → H; E → A ve A → B</li></ul><div class=\"table-wrap\"><table><thead><tr><th>3NF relation</th><th>PK</th><th>FK</th></tr></thead><tbody><tr><td>Department(A, B)</td><td>A</td><td>–</td></tr><tr><td>Course(E, F, J, A)</td><td>E</td><td>A</td></tr><tr><td>Faculty(D, C, A)</td><td>D</td><td>A</td></tr><tr><td>Section(E, G, D₁)</td><td>(E, G)</td><td>E; D₁ → Faculty (veren hoca)</td></tr><tr><td>Kalan tablo (D, E, G)</td><td>üçü birlikte</td><td>D; (E, G)</td></tr></tbody></table></div>",
+   "note": "İlk dört madde hocanın anahtarından; 3NF tabloları anahtarın gönderme yaptığı 3NF çalışma kâğıdındaki (exams/archive/practice) olası çözüme dayanır.",
+   "ref": "CSE 204 · 2019 Vizesi · S2"
+  },
+  {
+   "id": "2019-vize-s3",
+   "type": "open",
+   "group": "vize-2019",
+   "topics": [
+    "sql-ddl-dml"
+   ],
+   "exam": "vize",
+   "label": "2019 Vizesi · S3",
+   "number": "S3",
+   "points": 20,
+   "lang": "en",
+   "paper": "exams/archive/midterm/2019-midterm.pdf#page=3",
+   "summary": "Assignment ve Question tablolarını yarat",
+   "stemHtml": "<ol><li>Make a table called Assignment: AssignmentID (PK, Integer), CourseID (FK, 7 characters), Title (variable, 20 characters). The combination of CourseID and Title must be distinct for different rows.</li><li>Make a table called Question: AssignmentID (PK, FK to Assignment), Num (PK, Integer), Text (variable, 255), Points (Integer).</li><li>Add a column to the Assignment table for the total number of points; the default value should be 0.</li></ol>",
+   "hints": [
+    "“The combination must be distinct” ifadesi hangi kısıttır?"
+   ],
+   "solutionHtml": "<pre><code>CREATE TABLE Assignment (\n  AssignmentID INT NOT NULL,\n  CourseID     VARCHAR(7),\n  Title        VARCHAR(20),\n  PRIMARY KEY (AssignmentID),\n  UNIQUE (CourseID, Title),\n  FOREIGN KEY (CourseID) REFERENCES Course (CourseID)\n    ON DELETE CASCADE ON UPDATE CASCADE);\n\nCREATE TABLE Question (\n  AssignmentID INT NOT NULL,\n  Num          INT NOT NULL,\n  Text         VARCHAR(255),\n  Points       INT,\n  PRIMARY KEY (AssignmentID, Num),\n  FOREIGN KEY (AssignmentID) REFERENCES Assignment (AssignmentID)\n    ON DELETE CASCADE ON UPDATE CASCADE);\n\nALTER TABLE Assignment ADD TotalPoints INT DEFAULT 0;</code></pre>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır.",
+   "ref": "CSE 204 · 2019 Vizesi · S3"
+  },
+  {
+   "id": "2019-vize-s5-select",
+   "type": "open",
+   "group": "vize-2019",
+   "topics": [
+    "sql-joins",
+    "sql-select"
+   ],
+   "exam": "vize",
+   "label": "2019 Vizesi · S5 (2, 3, 5)",
+   "number": "S5",
+   "lang": "en",
+   "paper": "exams/archive/midterm/2019-midterm.pdf#page=4",
+   "summary": "HAVING, IN’li DELETE ve ilişkili alt sorgulu UPDATE",
+   "stemHtml": "<ul><li>(2) Give a list of course IDs, assignments, and number of questions for any assignments with at least 5 questions.</li><li>(3) Remove all assignments for courses in the “HIST” department.</li><li>(5) Change the data in the Assignment table to set the total number of points for each assignment.</li></ul>",
+   "solutionHtml": "<pre><code>-- (2)\nSELECT a.CourseID, a.Title, COUNT(*) AS QuestionCount\nFROM Assignment a, Question q\nWHERE a.AssignmentID = q.AssignmentID\nGROUP BY a.CourseID, a.Title\nHAVING COUNT(*) &gt; 4;\n\n-- (3)\nDELETE FROM Assignment\nWHERE CourseID IN (SELECT CourseID FROM Course WHERE FK_Dept = 'HIST');\n\n-- (5)\nUPDATE Assignment a\nSET a.TotalPoints = (SELECT SUM(Points) FROM Question q\n                     WHERE q.AssignmentID = a.AssignmentID);</code></pre>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır.",
+   "ref": "CSE 204 · 2019 Vizesi · S5 (2, 3, 5)"
+  },
+  {
+   "id": "2019-vize-s5-view",
+   "type": "open",
+   "group": "vize-2019",
+   "topics": [
+    "sql-ddl-dml"
+   ],
+   "exam": "vize",
+   "label": "2019 Vizesi · S5 (7, 8, 10)",
+   "number": "S5",
+   "lang": "en",
+   "paper": "exams/archive/midterm/2019-midterm.pdf#page=4",
+   "summary": "INSERT … SELECT, gruplu view ve DROP VIEW",
+   "stemHtml": "<ul><li>(7) Create new questions for “CSE204” – “Assignment01” and make them the same as the questions for “CSE102” – “Project01”.</li><li>(8) Make a view called AllAssignments that will have the Department Name, Course ID, Assignment Title, and total number of questions for all assignments.</li><li>(10) Remove the view AllAssignments from the database.</li></ul>",
+   "solutionHtml": "<pre><code>-- (7)  42: yeni Assignment01 için kullanılan AssignmentID\nINSERT INTO Question (AssignmentID, Num, Text, Points)\nSELECT 42, Num, Text, Points\nFROM Question\nWHERE AssignmentID = (SELECT AssignmentID FROM Assignment\n                      WHERE CourseID = 'CSE102' AND Title = 'Project01');\n\n-- (8)\nCREATE VIEW AllAssignments AS\nSELECT d.DeptName, c.CourseID, a.Title, COUNT(*) AS QuestionCount\nFROM Department d, Course c, Assignment a, Question q\nWHERE d.Dept = c.FK_Dept AND c.CourseID = a.CourseID\n  AND a.AssignmentID = q.AssignmentID\nGROUP BY d.DeptName, c.CourseID, a.Title;\n\n-- (10)\nDROP VIEW AllAssignments;</code></pre>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır. Hiç sorusu olmayan ödevler de listelensin istenirse Question için LEFT JOIN ve COUNT(q.Num) gerekir.",
+   "ref": "CSE 204 · 2019 Vizesi · S5 (7, 8, 10)"
+  },
+  {
+   "id": "2023-vize-q8",
+   "type": "open",
+   "group": "vize-2023",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "vize",
+   "label": "2023 Vizesi · 8–10",
+   "number": "8–10",
+   "points": 7,
+   "lang": "en",
+   "image": "exams/crops/2023-midterm-q8.webp",
+   "imageWidth": 699,
+   "imageHeight": 92,
+   "imageAlt": "Employee 0..* 1..1 Department 0..1 0..* Project",
+   "paper": "exams/archive/midterm/2023-midterm.pdf#page=2",
+   "summary": "Employee – Department – Project: fan trap",
+   "stemHtml": "<p>A company Department employs Employees to work on the Projects it has. For this question, assume that an Employee can only work on one Project at a time. Is this a Fan or a Chasm trap? What is the potential problem? Explain how to remove the trap.</p>",
+   "solutionHtml": "<p><strong>Fan trap.</strong> Bir çalışanın hangi projede çalıştığını kesin olarak bilemeyiz.</p><p><strong>Düzeltme:</strong> Department–Employee arasındaki 1:* ilişkiyi kaldır, Project–Employee arasına 1:* ilişki ekle.</p>",
+   "note": "Doğru cevaplar sınav ekranındaki “Correct answers” kutusundan alındı.",
+   "ref": "CSE 204 · 2023 Vizesi · 8–10"
+  },
+  {
+   "id": "2023-vize-q11",
+   "type": "open",
+   "group": "vize-2023",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "vize",
+   "label": "2023 Vizesi · 11–13",
+   "number": "11–13",
+   "points": 7,
+   "lang": "en",
+   "image": "exams/crops/2023-midterm-q11.webp",
+   "imageWidth": 699,
+   "imageHeight": 90,
+   "imageAlt": "University 1..1 0..* Faculty 0..1 0..* Grant",
+   "paper": "exams/archive/midterm/2023-midterm.pdf#page=2",
+   "summary": "University – Faculty – Grant: chasm trap",
+   "stemHtml": "<p>In this example, a University has Faculty. When the University is awarded a research Grant, they will need to determine and assign a Faculty to oversee it. Is this a Fan or a Chasm trap? What is the potential problem? Explain how to remove the trap.</p>",
+   "solutionHtml": "<p><strong>Chasm trap.</strong> Grant henüz bir Faculty’ye atanmadıysa hangi üniversiteye ait olduğu bilinemez.</p><p><strong>Düzeltme:</strong> University’den Grant’e 1:* “has a” ilişkisi ekle.</p>",
+   "note": "Doğru cevaplar sınav ekranındaki “Correct answers” kutusundan alındı.",
+   "ref": "CSE 204 · 2023 Vizesi · 11–13"
+  },
+  {
+   "id": "2023-vize-q14-15",
+   "type": "open",
+   "group": "vize-2023",
+   "topics": [
+    "normalization"
+   ],
+   "exam": "vize",
+   "label": "2023 Vizesi · 14–15",
+   "number": "14–15",
+   "points": 2,
+   "lang": "en",
+   "paper": "exams/archive/midterm/2023-midterm.pdf#page=3",
+   "summary": "Varsayım değişince candidate key de değişir",
+   "stemHtml": "<p>Select the columns that would be part of a Candidate Key for the ProjectMembers relation (columns A–I as in the 2018 exam):</p><ol><li>if Employees are allowed to work on more than one (1) project.</li><li>if Employees are only allowed to work on one (1) project.</li></ol>",
+   "solutionHtml": "<ol><li><strong>(A, G)</strong>: Project ID ve Employee ID. C (Project Manager ID) gerekmez, çünkü A → C.</li><li>Yalnızca <strong>G</strong>: G → A olduğundan Employee ID bütün sütunları belirler.</li></ol>",
+   "note": "Ekrandaki yeşil işaretlere göre doğru seçenekler.",
+   "ref": "CSE 204 · 2023 Vizesi · 14–15"
+  },
+  {
+   "id": "2025-vize-q1-4",
+   "type": "open",
+   "group": "vize-2025",
+   "topics": [
+    "normalization"
+   ],
+   "exam": "vize",
+   "label": "2025 Vizesi · 1–4",
+   "number": "1–4",
+   "points": 20,
+   "lang": "en",
+   "paper": "exams/archive/midterm/2025-midterm.pdf#page=1",
+   "summary": "Dört bağımlılık türünü kendi cümlelerinle açıkla",
+   "stemHtml": "<p>Explain the following terms (in your own words):</p><ol><li>Functional Dependency</li><li>Partial Dependency</li><li>Transitive Dependency</li><li>Full Functional Dependency</li></ol>",
+   "solutionHtml": "<ol><li>A’nın her değeri tam olarak bir B değeriyle eşleşir (A → B).</li><li>Anahtar olmayan attribute, bileşik anahtarın yalnızca bir parçasına bağlıdır; 2NF’de kaldırılır.</li><li>A → B ve B → C olduğundan C, A’ya B üzerinden bağlıdır; 3NF’de kaldırılır.</li><li>B, A’nın tamamına bağlıdır ama hiçbir öz alt kümesine bağlı değildir.</li></ol>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı.",
+   "ref": "CSE 204 · 2025 Vizesi · 1–4"
+  },
+  {
+   "id": "2025-vize-q5-6",
+   "type": "open",
+   "group": "vize-2025",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "vize",
+   "label": "2025 Vizesi · 5–6",
+   "number": "5–6",
+   "points": 10,
+   "lang": "en",
+   "image": "exams/crops/2025-midterm-expense-optional-and.webp",
+   "imageWidth": 450,
+   "imageHeight": 164,
+   "imageAlt": "Expense üst sınıfı ve üç alt sınıf, Optional And",
+   "paper": "exams/archive/midterm/2025-midterm.pdf#page=3",
+   "summary": "{Optional, And} ile {Mandatory, Or} farkı",
+   "stemHtml": "<p>As part of a budgeting application, your team is tasked with classifying Expenses. Two members of your team each submit a portion of the ER-model. What are the differences between how each member understands how the entities relate to each other? (Diagram 1, shown: Expense with subclasses Bill, Regular Expense, Emergency {Optional, And}. Diagram 2: the same subclasses with {Mandatory, Or}.)</p>",
+   "solutionHtml": "<ul><li><strong>{Optional, And}:</strong> Expense hiçbir alt sınıfa girmeyebilir; birine, ikisine veya üçüne birden de girebilir.</li><li><strong>{Mandatory, Or}:</strong> Expense tam olarak bir alt sınıfa girer.</li></ul>",
+   "note": "Bu yöndeki öğrenci cevabı kâğıtta tam puan aldı.",
+   "ref": "CSE 204 · 2025 Vizesi · 5–6"
+  },
+  {
+   "id": "2025-vize-q8",
+   "type": "mcq",
+   "group": "vize-2025",
+   "topics": [
+    "normalization"
+   ],
+   "exam": "vize",
+   "number": "8",
+   "lang": "en",
+   "paper": "exams/archive/midterm/2025-midterm.pdf#page=5",
+   "stem": "(Budget data: Year, Month and Category are written only on the first row of each group; the cells below are left blank.) The example data is in which of the following?",
+   "options": [
+    "UNF",
+    "1NF",
+    "2NF",
+    "3NF",
+    "Other"
+   ],
+   "answer": 0,
+   "why": "Year, Month ve Category yalnızca grubun ilk satırında yazıyor: bu bir repeating group, yani UNF. Kâğıttaki doğru cevap da UNF.",
+   "ref": "CSE 204 · 2025 Vizesi, Soru 8"
+  },
+  {
+   "id": "2025-vize-q10-13",
+   "type": "open",
+   "group": "vize-2025",
+   "topics": [
+    "normalization"
+   ],
+   "exam": "vize",
+   "label": "2025 Vizesi · 10–13",
+   "number": "10–13",
+   "points": 25,
+   "lang": "en",
+   "image": "exams/crops/2025-midterm-budget-data.webp",
+   "imageWidth": 975,
+   "imageHeight": 399,
+   "imageAlt": "Bütçe tablosu, A–J sütunları",
+   "paper": "exams/archive/midterm/2025-midterm.pdf#page=5",
+   "summary": "Bütçe verisinde anahtar ve bağımlılıklar",
+   "stemHtml": "<p>Mission Statement: We want to develop a database for managing our home monthly Budget. Using the data shown:</p><ol><li>Identify a Candidate/Primary Key for the Budget relation.</li><li>Identify functional dependencies that exist (all columns should be used at least once).</li><li>Identify any partial dependencies that exist.</li><li>Identify any transitive dependencies that exist.</li></ol>",
+   "hints": [
+    "Aynı ayda bir Item kaç kez geçiyor?",
+    "Recipient biliniyorsa Recipient Type da biliniyor mu?"
+   ],
+   "solutionHtml": "<ol><li><strong>A, B, D</strong> (Year, Month, Item)</li><li>A,B,D → H, I, J; D → C, E, F, G; G → F</li><li><strong>D → C, E, F, G</strong></li><li><strong>D → F, G ve G → F</strong></li></ol>",
+   "note": "1, 3 ve 4 kâğıttaki doğru cevaplardır; 2 bunlardan türetildi. Dikkat: Mobile Phone martta Bank Transfer, nisanda BillPay ile ödenmiş; örnek veri D → E’yi tam olarak desteklemiyor.",
+   "ref": "CSE 204 · 2025 Vizesi · 10–13"
+  },
+  {
+   "id": "2025-vize-q14",
+   "type": "open",
+   "group": "vize-2025",
+   "topics": [
+    "normalization",
+    "er-modeling"
+   ],
+   "exam": "vize",
+   "label": "2025 Vizesi · 14",
+   "number": "14",
+   "points": 20,
+   "lang": "en",
+   "image": "exams/crops/2025-midterm-er-errors.webp",
+   "imageWidth": 620,
+   "imageHeight": 301,
+   "imageAlt": "Recipient, Item ve Budget tablolarından oluşan hatalı ER modeli",
+   "paper": "exams/archive/midterm/2025-midterm.pdf#page=7",
+   "summary": "Normalize ER modelindeki üç hatayı bul",
+   "stemHtml": "<p>The following ER model was developed to be a normalized representation of the Budget database. Identify three (3) errors in this design.</p>",
+   "solutionHtml": "<p>Diyagram ve veriden bulunabilen hatalar (üçü yeter):</p><ol><li><strong>Recipient’ın PK’si yanlış.</strong> <code>recipienttype</code> tekil değil: Utility Company hem CK Akdeniz hem ASAT. PK <code>recipient</code> olmalı.</li><li><strong>Item’da fazlalık.</strong> <code>recipient → recipienttype</code> olduğundan Item yalnızca <code>recipient</code> FK’sini tutmalı; <code>recipienttype</code> transitive bağımlılık yaratır.</li><li><strong>Item–Budget çokluğu ters.</strong> Bir item birçok ayın bütçesinde geçer: Item tarafı 1, Budget tarafı 0..* olmalı.</li><li><strong><code>datedue NOT NULL</code> yanlış.</strong> Groceries, Dining out ve Books satırlarında Date Due boş.</li></ol>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı. Arşivdeki öğrenci cevabı bu sorudan 3/20 aldı, örnek alma.",
+   "ref": "CSE 204 · 2025 Vizesi · 14"
+  },
+  {
+   "id": "2025-vize-q15-17",
+   "type": "open",
+   "group": "vize-2025",
+   "topics": [
+    "sql-select",
+    "sql-ddl-dml"
+   ],
+   "exam": "vize",
+   "label": "2025 Vizesi · 15–17",
+   "number": "15–17",
+   "points": 9,
+   "lang": "en",
+   "paper": "exams/archive/midterm/2025-midterm.pdf#page=8",
+   "summary": "Toplam, eşik ve eski kayıtları silme",
+   "stemHtml": "<p>Using the corrected normalized database, write a single SQL query for each task:</p><ol><li>Give a list of budget items and the total amount budgeted on each of them in 2021.</li><li>Give a list of budget items that have amounts at least 3800.</li><li>Remove all budget items that are older than 2 years old (before 2023 is enough).</li></ol>",
+   "solutionHtml": "<pre><code>SELECT item, SUM(estimated) AS totalBudgeted\nFROM Budget WHERE year = 2021\nGROUP BY item;\n\nSELECT DISTINCT item FROM Budget WHERE estimated &gt;= 3800;\n\nDELETE FROM Budget WHERE year &lt; 2023;</code></pre>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı. Sorgular örnek veride çalıştırıldı.",
+   "ref": "CSE 204 · 2025 Vizesi · 15–17"
+  },
+  {
+   "id": "2025-vize-q18",
+   "type": "open",
+   "group": "vize-2025",
+   "topics": [
+    "sql-ddl-dml"
+   ],
+   "exam": "vize",
+   "label": "2025 Vizesi · 18–19",
+   "number": "18–19",
+   "points": 6,
+   "lang": "en",
+   "paper": "exams/archive/midterm/2025-midterm.pdf#page=9",
+   "summary": "INSERT … SELECT ile ay kopyalama, yüzde artış",
+   "stemHtml": "<ol><li>We want to start our budget plan for May 2025. Add all the same information from April, but make the Month “May”. Do not remove any rows for April!</li><li>Change the value for rent for April to be %25 more than what it was before.</li></ol>",
+   "hints": [
+    "SELECT listesine sabit bir değer yazabilirsin."
+   ],
+   "solutionHtml": "<pre><code>INSERT INTO Budget (year, month, item, datedue, estimated, actual)\nSELECT year, 'May', item, datedue, estimated, actual\nFROM Budget WHERE year = 2025 AND month = 'April';\n\nUPDATE Budget SET estimated = estimated * 1.25\nWHERE item = 'Rent' AND month = 'April' AND year = 2025;</code></pre>",
+   "note": "18 için aynı mantıktaki öğrenci cevabı tam puan aldı. 19 AkdenizOS çözümü; mevcut değeri alt sorguyla okumaya gerek yoktur.",
+   "ref": "CSE 204 · 2025 Vizesi · 18–19"
+  },
+  {
+   "id": "2021-final-q1",
+   "type": "open",
+   "group": "final-2021",
+   "topics": [
+    "logical-design",
+    "physical-design"
+   ],
+   "exam": "final",
+   "label": "2021 Finali · Q1",
+   "number": "Q1",
+   "points": 15,
+   "lang": "en",
+   "paper": "exams/archive/final/2021-final.pdf#page=1",
+   "summary": "Üç tasarım aşamasının tanımı",
+   "stemHtml": "<p>Give a short definition of each of the following terms:</p><ol><li>Conceptual Database Design</li><li>Logical Database Design</li><li>Physical Database Design</li></ol>",
+   "solutionHtml": "<ol><li>Kurumun veri modelini bütün fiziksel ayrıntılardan bağımsız kurma süreci.</li><li>Belirli bir veri modeline (ör. ilişkisel) dayalı, ama DBMS’ten ve fiziksel ayrıntılardan bağımsız model kurma süreci.</li><li>İkincil depolamadaki gerçekleştirimi tanımlama süreci: base relation’lar, dosya düzeni, index’ler, bütünlük ve güvenlik.</li></ol>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı.",
+   "ref": "CSE 204 · 2021 Finali · Q1"
+  },
+  {
+   "id": "2021-final-q2",
+   "type": "open",
+   "group": "final-2021",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "final",
+   "label": "2021 Finali · Q2",
+   "number": "Q2",
+   "points": 40,
+   "lang": "en",
+   "image": "exams/crops/2021-final-q2.webp",
+   "imageWidth": 937,
+   "imageHeight": 502,
+   "imageAlt": "Movie, Character, Actor diyagramı ve üç çözüm önerisi",
+   "paper": "exams/archive/final/2021-final.pdf#page=1",
+   "summary": "Movie – Actor – Character: hangi ilişki fazla?",
+   "stemHtml": "<p>The E-R diagram represents the initial attempt for a movie database. Steve says we should remove Has; Tom says remove Features; Rita suggests removing Portrays. Assume all relationship types are correct.</p><ol><li>Identify the type of design problem with the original diagram.</li><li>Identify which of the solution(s) could correctly solve the problem.</li><li>For the solution(s) that do not, identify the reason why.</li></ol>",
+   "solutionHtml": "<ol><li><strong>Redundant relationship.</strong></li><li><strong>Steve ve Tom</strong> çözer. Steve’inki, aktörün yalnızca bir filmde olabilmesi şartını korumaz; Tom’unki de bir tasarım sorunu olabilir.</li><li><strong>Rita</strong> çözmez: Movie’den Character ve Actor’a iki 1:* kalır, hangi karakteri kimin oynadığı bilinemez → <strong>fan trap</strong>.</li></ol>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır.",
+   "ref": "CSE 204 · 2021 Finali · Q2"
+  },
+  {
+   "id": "2021-final-q5",
+   "type": "open",
+   "group": "final-2021",
+   "topics": [
+    "physical-design"
+   ],
+   "exam": "final",
+   "label": "2021 Finali · Q5",
+   "number": "Q5",
+   "points": 30,
+   "lang": "en",
+   "paper": "exams/archive/final/2021-final.pdf#page=4",
+   "summary": "FilmCnt derived data: iki gösterim",
+   "stemHtml": "<p>In the dataset given, what is the term for the type of data that FilmCnt is (the number of films of an actor)? Show how both methods of representing this type of data would be applied to your database. Which of these two methods is more reasonable, and why?</p>",
+   "solutionHtml": "<p><strong>Derived data.</strong></p><ol><li>Sütun olarak sakla: aktör her rol aldığında güncellenmeli.</li><li>Sorguda hesapla: her seferinde hesaplanmalı.</li></ol><pre><code>CREATE VIEW ActorFilmCount AS\nSELECT a.ID, a.Name, COUNT(DISTINCT amc.MovieID) AS FilmCnt\nFROM Actor a LEFT JOIN AMC amc ON amc.ActorID = a.ID\nGROUP BY a.ID, a.Name;</code></pre><p>Gerekçe örneği: bir aktörün film sayısı küçüktür, hesap ucuzdur ve view hiç tutarsız kalmaz; bu yüzden hesaplamak mantıklıdır. <code>DISTINCT</code> gerekli: Eddie Murphy aynı filmde birden çok karakter oynuyor.</p>",
+   "note": "Terim ve iki seçenek hocanın anahtarından; view ve gerekçe AkdenizOS çözümü.",
+   "ref": "CSE 204 · 2021 Finali · Q5"
+  },
+  {
+   "id": "2021-final-q7",
+   "type": "open",
+   "group": "final-2021",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "label": "2021 Finali · Q7",
+   "number": "Q7",
+   "points": 30,
+   "lang": "en",
+   "paper": "exams/archive/final/2021-final.pdf#page=5",
+   "summary": "Movie ve Play veritabanlarını birleştirme",
+   "stemHtml": "<p>Given is the database definition for a similar database for plays (Play, Performer, Role, PerformerRole). We need to merge these two databases into a global database that will track both movies and plays. Show how you would merge them. During which phase (Conceptual, Logical, Physical) is this step performed?</p>",
+   "solutionHtml": "<p><strong>Aşama:</strong> Logical design (adım 2.6, optional).</p><ul><li>Play ve Movie tek tabloda, tür belirten bir bayrakla (Play / Movie)</li><li>Performer ve Actor birleştirilir</li><li>Role ve Character birleştirilir</li></ul><p>Tam puan için genel ER diyagramı, data definition listesi veya <code>CREATE</code> / <code>ALTER TABLE</code> sorgularından en az biri beklenir.</p>",
+   "note": "Çözüm, hocanın yayımladığı cevap anahtarına dayanır. Aşama bilgisi Ders 12 slaytından.",
+   "ref": "CSE 204 · 2021 Finali · Q7"
+  },
+  {
+   "id": "final-35q-q02",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "number": "2",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=1",
+   "stem": "In which database design phase does this belong? “The output of this phase is an E-R diagram”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 0,
+   "why": "ER diyagramı kavramsal tasarımın çıktısıdır.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 2"
+  },
+  {
+   "id": "final-35q-q03",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "number": "3",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=1",
+   "stem": "In which database design phase does this belong? “Merge local models into global model”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 1,
+   "why": "Adım 2.6: local logical modeller mantıksal tasarımda birleştirilir (optional).",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 3"
+  },
+  {
+   "id": "final-35q-q04",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "number": "4",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=1",
+   "stem": "In which database design phase does this belong? “Identify relationship types”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 0,
+   "why": "Adım 1.2; entity türlerinden hemen sonra.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 4"
+  },
+  {
+   "id": "final-35q-q05",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "number": "5",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=1",
+   "stem": "In which database design phase does this belong? “Determine key (CK, PK) attributes”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 0,
+   "why": "Adım 1.5: candidate, primary ve alternate key’ler kavramsal modelde belirlenir.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 5"
+  },
+  {
+   "id": "final-35q-q06",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "physical-design"
+   ],
+   "exam": "final",
+   "number": "6",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=1",
+   "stem": "In which database design phase does this belong? “Design user views”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 2,
+   "why": "Adım 5: user view tasarımı fiziksel tasarımdadır.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 6"
+  },
+  {
+   "id": "final-35q-q07",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "number": "7",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=1",
+   "stem": "In which database design phase does this belong? “Define integrity constraints”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 1,
+   "why": "Adım 2.4; fiziksel tasarımdaki 3.3 ise general constraints’in DBMS’e uygulanmasıdır.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 7"
+  },
+  {
+   "id": "final-35q-q09",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "number": "9",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=2",
+   "stem": "In which database design phase does this belong? “Normalization”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 1,
+   "why": "Adım 2.2: relation’lar normalizasyonla doğrulanır.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 9"
+  },
+  {
+   "id": "final-35q-q10",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "physical-design"
+   ],
+   "exam": "final",
+   "number": "10",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=2",
+   "stem": "In which database design phase does this belong? “Design security mechanisms”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 2,
+   "why": "Adım 6.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 10"
+  },
+  {
+   "id": "final-35q-q11",
+   "type": "mcq",
+   "group": "final-tarihsiz",
+   "topics": [
+    "physical-design"
+   ],
+   "exam": "final",
+   "number": "11",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=2",
+   "stem": "In which database design phase does this belong? “Choose indexes”",
+   "options": [
+    "Conceptual Design",
+    "Logical Design",
+    "Physical Design"
+   ],
+   "answer": 2,
+   "why": "Adım 4.3; index DBMS’e özgü bir karardır.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru), Soru 11"
+  },
+  {
+   "id": "final-35q-q13",
+   "type": "open",
+   "group": "final-tarihsiz",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "label": "Final (tarihsiz, 35 soru) · 13",
+   "number": "13",
+   "points": 6,
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=2",
+   "summary": "Logical design’ın optional adımı",
+   "stemHtml": "<p>Which task that is part of the LOGICAL design process is considered optional? Explain why this task is optional.</p>",
+   "solutionHtml": "<p><strong>Merge logical data models into global model</strong> (adım 2.6). Tasarım tek user view’dan oluşacak kadar küçükse veya centralized yaklaşım kullanıldıysa birleştirilecek başka model yoktur.</p>",
+   "note": "Ekrandaki doğru cevapla ve Ders 12 slaytıyla uyumlu. 28 soruluk finalin ekranında “Review with user” yazar; o klasördeki not bazı cevapların bilerek yanlış girildiğini söylüyor.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru) · 13"
+  },
+  {
+   "id": "final-35q-q14",
+   "type": "open",
+   "group": "final-tarihsiz",
+   "topics": [
+    "er-modeling",
+    "logical-design"
+   ],
+   "exam": "final",
+   "label": "Final (tarihsiz, 35 soru) · 14",
+   "number": "14",
+   "lang": "en",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=2",
+   "summary": "Entity ile tablo neden aynı şey değil?",
+   "stemHtml": "<p>What is an entity, and how is it related to a table? Explain why an entity and a table are not exactly the same.</p>",
+   "solutionHtml": "<p>Entity bir kavramın temsilidir. Birçok entity tabloya dönüşür; ama bazı tablolar entity’yi değil, ilişkiyi (*:*) veya multi-valued attribute’u temsil eder. Ayrıca bazı entity’ler (iki taraflı mandatory 1:1) tek tabloda birleşir.</p>",
+   "note": "Ekrandaki “Correct answers” kutusunun çevirisi ve açıklaması.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru) · 14"
+  },
+  {
+   "id": "final-35q-q16",
+   "type": "open",
+   "group": "final-tarihsiz",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "final",
+   "label": "Final (tarihsiz, 35 soru) · 16",
+   "number": "16",
+   "lang": "en",
+   "image": "exams/crops/undated-final-q16.webp",
+   "imageWidth": 1485,
+   "imageHeight": 695,
+   "imageAlt": "Department, Teacher, Course: Model A ve Model B",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=3",
+   "summary": "Model A mı fazlalık içeriyor, Model B mi?",
+   "stemHtml": "<p>Given the two shown ER diagrams, one has resulted from fixing a trap and the other has a redundant relationship. What is the type of trap that was fixed? Identify which diagram is which and how do you know?</p>",
+   "hints": [
+    "Her modelde Course’tan Teacher’a giderken minimum değere bak."
+   ],
+   "solutionHtml": "<p><strong>Model A, chasm trap’i düzeltir:</strong> dersin öğretmeni olmayabilir (Teacher ucunda <code>0..1</code>), bu yüzden Department–Course bağı gereklidir.</p><p><strong>Model B’de aynı bağ redundant’tır:</strong> her dersin tam bir öğretmeni ve her öğretmenin tam bir bölümü var; bölüm öğretmen üzerinden bulunur.</p>",
+   "note": "Ekrandaki doğru cevapla uyumlu.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru) · 16"
+  },
+  {
+   "id": "final-35q-mapping",
+   "type": "open",
+   "group": "final-tarihsiz",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "label": "Final (tarihsiz, 35 soru) · 31–35",
+   "number": "31–35",
+   "lang": "en",
+   "image": "exams/crops/undated-final-mapping.webp",
+   "imageWidth": 620,
+   "imageHeight": 402,
+   "imageAlt": "A, B, C, D, E ve X entity’lerinden oluşan ER diyagramı",
+   "paper": "exams/archive/final/undated-final-35q.pdf#page=5",
+   "summary": "ER diyagramını tablolara çevir: kaç relation, kaç FK?",
+   "stemHtml": "<p>Answer the following questions with reference to how the ER model in the figure maps to relational tables.</p><ol><li>How many relations will represent the ER model?</li><li>How many foreign keys will be in the relation representing X? Which relation(s) will they reference?</li><li>Which relation(s) will have no foreign key?</li><li>Using only the letter identifier for each entity, provide appropriate names for the relations.</li><li>If the cardinality for each relationship is changed to one-to-one with mandatory participation for all entities, how many relations would be derived?</li></ol>",
+   "hints": [
+    "Önce 1:1 ve iki tarafı 1..1 olan ilişkiyi bul."
+   ],
+   "solutionHtml": "<ol><li><strong>5</strong></li><li><strong>1</strong>: E’ye. X–E ilişkisinde X “çok” taraftır. (X ve D ayrı tutulursa D’ye ikinci bir FK olabilir, ama gerekli değil.)</li><li>Şekildeki çokluklarla <strong>A ve E</strong>: B, A’nın ve X’in; C, X’in; XD ise E’nin FK’sini alır.</li><li><strong>A, B, C, XD, E</strong>: X ile D iki taraflı mandatory 1:1, birleşir.</li><li><strong>1</strong></li></ol>",
+   "note": "1, 2, 4 ve 5 ekrandaki doğru cevaplarla uyumlu. 3 için ekranda “B, C” yazıyor; bu, şekildeki çokluklarla çelişiyor. Slayttaki kural (FK “çok” tarafa gider) A ve E sonucunu verir. Aynı şekil 28 soruluk finalde de kullanılmış, oradaki anahtar (6 relation; FK: B ve D) da kurallarla uyuşmuyor.",
+   "ref": "CSE 204 · Final (tarihsiz, 35 soru) · 31–35"
+  },
+  {
+   "id": "2025-final-q8-11",
+   "type": "open",
+   "group": "final-2025",
+   "topics": [
+    "sql-ddl-dml"
+   ],
+   "exam": "final",
+   "label": "2025 Finali · 8, 10, 11",
+   "number": "8, 10, 11",
+   "lang": "en",
+   "paper": "exams/archive/final/2025-final.pdf#page=2",
+   "summary": "Ders ekle, sütun ekle, sınıf ata",
+   "stemHtml": "<ul><li>(8) Add a new course to the system for the COMP department. You choose the ID, title, and credit for the course.</li><li>(10) Add a new column for storing in which room a course section will meet.</li><li>(11) All COMP 1210 course sections will meet in room 102. Store this information in the appropriate table.</li></ul>",
+   "solutionHtml": "<p>Çözümde kullanılan şema: <code>Course(dept, code, title, credit)</code>, <code>Section(dept, code, term, sectionNo, …)</code>, <code>Student(studentNo, name, surname)</code>, <code>Enrollment(studentNo, dept, code, term, sectionNo, grade)</code>, <code>GradePoint(grade, point)</code>.</p><pre><code>INSERT INTO Course (dept, code, title, credit)\nVALUES ('COMP', '2040', 'Database Systems', 4);\n\nALTER TABLE Section ADD room VARCHAR(10);\n\nUPDATE Section SET room = '102' WHERE dept = 'COMP' AND code = '1210';</code></pre>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı.",
+   "ref": "CSE 204 · 2025 Finali · 8, 10, 11"
+  },
+  {
+   "id": "2025-final-q12",
+   "type": "open",
+   "group": "final-2025",
+   "topics": [
+    "physical-design",
+    "sql-ddl-dml"
+   ],
+   "exam": "final",
+   "label": "2025 Finali · 12",
+   "number": "12",
+   "lang": "en",
+   "paper": "exams/archive/final/2025-final.pdf#page=2",
+   "summary": "Not güncelle ve GPA’yı doğru tut",
+   "stemHtml": "<p>A student named Leonardo DiCaprio (Student number 1458914) has earned a grade of ‘BA’ in his COMP 3000 course. Please update his grade and make sure his GPA is updated as well.</p>",
+   "hints": [
+    "GPA derived data mı? Şemanda nasıl temsil ettin?"
+   ],
+   "solutionHtml": "<p>Çözümde kullanılan şema: <code>Course(dept, code, title, credit)</code>, <code>Section(dept, code, term, sectionNo, …)</code>, <code>Student(studentNo, name, surname)</code>, <code>Enrollment(studentNo, dept, code, term, sectionNo, grade)</code>, <code>GradePoint(grade, point)</code>.</p><pre><code>UPDATE Enrollment SET grade = 'BA'\nWHERE studentNo = 1458914 AND dept = 'COMP' AND code = '3000';</code></pre><p>GPA bir view’da hesaplanıyorsa iş biter; view bir sonraki sorguda günceldir. GPA <code>Student</code> içinde saklanıyorsa ikinci bir <code>UPDATE</code> ile yeniden hesaplanmalı ve ikisi <strong>aynı transaction</strong> içinde yapılmalıdır. Ders birden çok dönem alındıysa <code>term</code> koşulu da eklenir.</p>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı.",
+   "ref": "CSE 204 · 2025 Finali · 12"
+  },
+  {
+   "id": "2025-final-q13",
+   "type": "open",
+   "group": "final-2025",
+   "topics": [
+    "sql-ddl-dml"
+   ],
+   "exam": "final",
+   "label": "2025 Finali · 13",
+   "number": "13",
+   "lang": "en",
+   "paper": "exams/archive/final/2025-final.pdf#page=2",
+   "summary": "REKTOR rolüne silme hariç yetki",
+   "stemHtml": "<p>Give privileges to view, add, and change data on all tables to the role REKTOR. She should not be able to remove data.</p>",
+   "solutionHtml": "<pre><code>GRANT SELECT, INSERT, UPDATE ON Course     TO REKTOR;\nGRANT SELECT, INSERT, UPDATE ON Section    TO REKTOR;\nGRANT SELECT, INSERT, UPDATE ON Student    TO REKTOR;\nGRANT SELECT, INSERT, UPDATE ON Enrollment TO REKTOR;</code></pre><p>Standart SQL’de <code>GRANT</code> tablo başına yazılır; şemandaki her tablo için tekrarla. <code>ALL PRIVILEGES</code> yazma: <code>DELETE</code> de verilir.</p>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı.",
+   "ref": "CSE 204 · 2025 Finali · 13"
+  },
+  {
+   "id": "2025-final-q14",
+   "type": "open",
+   "group": "final-2025",
+   "topics": [
+    "physical-design",
+    "sql-joins"
+   ],
+   "exam": "final",
+   "label": "2025 Finali · 14",
+   "number": "14",
+   "lang": "en",
+   "paper": "exams/archive/final/2025-final.pdf#page=2",
+   "summary": "GPA view’ı, en yüksekten düşüğe",
+   "stemHtml": "<p>Create a view for the rector to see a list of all students and their overall GPA. Sort the students by highest GPA first.</p>",
+   "solutionHtml": "<p>Çözümde kullanılan şema: <code>Course(dept, code, title, credit)</code>, <code>Section(dept, code, term, sectionNo, …)</code>, <code>Student(studentNo, name, surname)</code>, <code>Enrollment(studentNo, dept, code, term, sectionNo, grade)</code>, <code>GradePoint(grade, point)</code>.</p><pre><code>CREATE VIEW StudentGPA AS\nSELECT s.studentNo, s.name, s.surname,\n       SUM(g.point * c.credit) / SUM(c.credit) AS gpa\nFROM Student s\nJOIN Enrollment e  ON e.studentNo = s.studentNo\nJOIN Course c      ON c.dept = e.dept AND c.code = e.code\nJOIN GradePoint g  ON g.grade = e.grade\nGROUP BY s.studentNo, s.name, s.surname;\n\nSELECT * FROM StudentGPA ORDER BY gpa DESC;</code></pre><p>Standart SQL’de view’ın sırası garanti edilmez; <code>ORDER BY</code> view’ı okuyan sorguya yazılır. “All students” hiç not almamışları da kapsasın istenirse <code>LEFT JOIN</code> kullan.</p>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı. Formül, 35 soruluk finaldeki not tablosunda ekrandaki 1,85 değerini verir (24 / 13).",
+   "ref": "CSE 204 · 2025 Finali · 14"
+  },
+  {
+   "id": "2025-quiz1-matching",
+   "type": "open",
+   "group": "quizler",
+   "topics": [
+    "sql-select",
+    "sql-ddl-dml"
+   ],
+   "exam": "quiz",
+   "label": "2025 Quiz 1 · Matching",
+   "number": "Matching",
+   "points": 10,
+   "lang": "en",
+   "paper": "exams/archive/quiz/2025-quiz-1.pdf#page=2",
+   "summary": "SQL anahtar sözcüklerini görevleriyle eşleştir",
+   "stemHtml": "<p>Match the SQL keyword(s) with their typical use. The five keywords not used are either not an SQL keyword or were not used.</p><p>Keywords: ADD, CHANGE, CREATE, DELETE, DROP, FROM, GET, GIVE, GRANT, INSERT INTO, MAKE, SELECT, SET, UPDATE, WHERE</p><ol><li>Add a row or rows to a table</li><li>Add an object to the database</li><li>Change the specific value for a column</li><li>Change values in a row or rows</li><li>Give permissions to a user</li><li>Give the criteria for which rows to get</li><li>Indicate the table list for obtaining data</li><li>Obtain data from a table or view</li><li>Remove a row or rows from a table</li><li>Remove a table or object from the database schema</li></ol>",
+   "solutionHtml": "<ol><li>INSERT INTO</li><li>CREATE</li><li>SET</li><li>UPDATE</li><li>GRANT</li><li>WHERE</li><li>FROM</li><li>SELECT</li><li>DELETE</li><li>DROP</li></ol><p>Kullanılmayanlar: <code>ADD</code> gerçek bir SQL sözcüğüdür (<code>ALTER TABLE … ADD</code>); <code>CHANGE</code>, <code>GET</code>, <code>GIVE</code>, <code>MAKE</code> quizde SQL sözcüğü sayılmaz.</p>",
+   "note": "Aynı eşleştirme 2023 Quiz 1’de de soruldu; cevaplar oradaki ekranla doğrulandı.",
+   "ref": "CSE 204 · 2025 Quiz 1 · Matching"
+  },
+  {
+   "id": "2025-quiz1-build",
+   "type": "open",
+   "group": "quizler",
+   "topics": [
+    "sql-select",
+    "sql-ddl-dml"
+   ],
+   "exam": "quiz",
+   "label": "2025 Quiz 1 · Building Queries",
+   "number": "Building Queries",
+   "lang": "en",
+   "paper": "exams/archive/quiz/2025-quiz-1.pdf#page=1",
+   "summary": "Verilen parçalardan üç sorgu kur",
+   "stemHtml": "<p>Build three (3) queries from the text selections below. Each piece of text must be used exactly once. For each query, explain what it does.</p><p><code>SELECT *</code> · <code>WHERE studentID = 1234</code> · <code>WHERE Department LIKE \"%E\"</code> · <code>FROM CourseRegistration</code> · <code>DELETE</code> · <code>SET score = 100</code> · <code>FROM Student</code> · <code>UPDATE CourseRegistration</code> · <code>AND year = 2025</code></p>",
+   "hints": [
+    "UPDATE’te SET, WHERE’den önce gelir."
+   ],
+   "solutionHtml": "<p>Bir olası çözüm:</p><pre><code>-- 1234 numaralı öğrencinin bütün kayıtlarını gösterir\nSELECT * FROM CourseRegistration WHERE studentID = 1234;\n\n-- 2025’te, bölüm kodu E ile BİTEN derslerin notunu 100 yapar\nUPDATE CourseRegistration SET score = 100\nWHERE Department LIKE \"%E\" AND year = 2025;\n\n-- Student tablosundaki bütün satırları siler\nDELETE FROM Student;</code></pre>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı. Arşivdeki öğrenci kâğıdında ikinci sorgu, SET sırası ve “E ile başlayan” yorumu nedeniyle puan kaybetti. Standart SQL’de metin sabitleri tek tırnakla yazılır.",
+   "ref": "CSE 204 · 2025 Quiz 1 · Building Queries"
+  },
+  {
+   "id": "2023-quiz2-er",
+   "type": "open",
+   "group": "quizler",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "quiz",
+   "label": "2023 Quiz 2 · 3–4",
+   "number": "3–4",
+   "points": 20,
+   "lang": "en",
+   "image": "exams/crops/2023-quiz2-er.webp",
+   "imageWidth": 874,
+   "imageHeight": 285,
+   "imageAlt": "Developer Develops App, User Downloads App ER diyagramı",
+   "paper": "exams/archive/quiz/2023-quizzes.pdf",
+   "summary": "Develops ve Downloads ilişkilerini oku",
+   "stemHtml": "<p>Given the shown ER diagram, explain what you know from the diagram about the Develops relationship and the Downloads relationship.</p>",
+   "solutionHtml": "<ul><li><strong>Develops (1:*):</strong> bir developer 0 veya daha çok app geliştirir; her app’in tam bir developer’ı vardır. Bu yüzden <code>App</code> içinde <code>developer_id</code> FK’si var.</li><li><strong>Downloads (*:*):</strong> bir user 0 veya daha çok app indirir; bir app 0 veya daha çok user tarafından indirilir. Tablolara çevrilirken ayrı bir relation gerekir.</li></ul>",
+   "note": "Kâğıtta resmî çözüm yok; çözüm slaytlara göre AkdenizOS tarafından yazıldı.",
+   "ref": "CSE 204 · 2023 Quiz 2 · 3–4"
+  },
+  {
+   "id": "alistirma-01",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "relational-model"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "Student(studentNo, email, name) relation’ında hem studentNo hem email tekildir ve boş bırakılamaz. studentNo primary key seçildi. email nedir?",
+   "options": [
+    "Foreign key",
+    "Alternate key",
+    "Yalnızca superkey, candidate key değil",
+    "Composite key"
+   ],
+   "answer": 1,
+   "why": "email de tek başına benzersiz ve indirgenemez, yani candidate key’dir; seçilmeyen candidate key’e alternate key denir.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 3, s. 15–16)"
+  },
+  {
+   "id": "alistirma-02",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "relational-model"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "File-based yaklaşımda dosya yapısının program kodu içinde tanımlanması hangi soruna yol açar?",
+   "options": [
+    "Data dependence",
+    "Data redundancy",
+    "Referential integrity ihlali",
+    "Economy of scale"
+   ],
+   "answer": 0,
+   "why": "Yapı değişince programlar da değişmek zorundadır. DBMS’te tanım system catalog’dadır.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 2, s. 11)"
+  },
+  {
+   "id": "alistirma-03",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "sql-select"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "SELECT branchNo, COUNT(*) FROM Staff WHERE COUNT(*) > 2 GROUP BY branchNo; sorgusundaki hata nedir?",
+   "options": [
+    "COUNT(*) yerine COUNT(branchNo) yazılmalı",
+    "GROUP BY, WHERE’den önce gelmeli",
+    "ORDER BY eksik",
+    "Aggregate koşulu WHERE’de değil HAVING’de olmalı"
+   ],
+   "answer": 3,
+   "why": "WHERE gruplamadan önce satırları süzer, o anda COUNT yoktur. Grup koşulu HAVING’e yazılır.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 4, s. 39–46)"
+  },
+  {
+   "id": "alistirma-04",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "sql-joins"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "Hiç ilanla ilgilenmeyen personel de dahil, her personelin ilan sayısı isteniyor. Hangi kalıp doğru sonuç verir?",
+   "options": [
+    "Staff JOIN PropertyForRent … COUNT(*)",
+    "Staff LEFT JOIN PropertyForRent … COUNT(*)",
+    "Staff LEFT JOIN PropertyForRent … COUNT(p.propertyNo)",
+    "Staff RIGHT JOIN PropertyForRent … COUNT(p.propertyNo)"
+   ],
+   "answer": 2,
+   "why": "LEFT JOIN personeli korur. COUNT(*) null dolgulu satırı da sayıp 1 verir; COUNT(p.propertyNo) null’ı saymaz ve 0 verir.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 4, s. 37–38, 72–76)"
+  },
+  {
+   "id": "alistirma-05",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "sql-ddl-dml"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "Bir view WHERE branchNo = 'B003' ve WITH CHECK OPTION ile tanımlı. View üzerinden bir personelin branchNo değeri B005 yapılmak isteniyor. Ne olur?",
+   "options": [
+    "Güncelleme reddedilir",
+    "Satır güncellenir ve view’dan kaybolur",
+    "View tanımı B005 olarak değişir",
+    "Satır silinir"
+   ],
+   "answer": 0,
+   "why": "WITH CHECK OPTION, satırın view’ın WHERE koşulunu bozarak görünümden çıkmasına izin vermez.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 5, s. 46–48)"
+  },
+  {
+   "id": "alistirma-06",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "db-development"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "Aşağıdakilerden hangisi mission objective’dir?",
+   "options": [
+    "Emlak şirketinin işini desteklemek",
+    "Personelin ilanları şehre göre aramasını sağlamak",
+    "Şirketi büyütmek",
+    "Oracle satın almak"
+   ],
+   "answer": 1,
+   "why": "Objective, veritabanının desteklemesi gereken belirli bir görevdir; ilk seçenek genel amaç, yani mission statement’tır.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 6, s. 9–10)"
+  },
+  {
+   "id": "alistirma-07",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "db-development"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "Gereksinimlerin tek listede birleştirilip tek veri modeli çizildiği yaklaşım hangisidir?",
+   "options": [
+    "View integration",
+    "Prototyping",
+    "Centralized",
+    "Bottom-up"
+   ],
+   "answer": 2,
+   "why": "Centralized yaklaşımda modeller değil, gereksinimler birleştirilir. View integration’da local modeller sonradan birleşir.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 6, s. 16–19)"
+  },
+  {
+   "id": "alistirma-08",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "er-modeling"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "Library 1..1 — 1..* Member ve Library 1..1 — 1..* Book var, başka ilişki yok. “Hangi üye hangi kitabı aldı?” sorusu neden cevaplanamaz?",
+   "options": [
+    "Chasm trap",
+    "Weak entity",
+    "Recursive relationship",
+    "Fan trap"
+   ],
+   "answer": 3,
+   "why": "Library’den iki yana 1:* açılıyor; üye ile kitap arasındaki yol belirsizdir.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 8, s. 37–41)"
+  },
+  {
+   "id": "alistirma-09",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "normalization"
+   ],
+   "exam": "practice",
+   "lang": "tr",
+   "stem": "R(A, B, C, D), PK = (A, B), A → C ve C → D. R en fazla hangi normal formdadır?",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 0,
+   "why": "A → C, bileşik anahtarın parçasına bağlı bir partial dependency’dir; 2NF sağlanmaz.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 9, s. 33–36)"
+  },
+  {
+   "id": "alistirma-10",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "advanced-normalization"
+   ],
+   "exam": "final",
+   "lang": "tr",
+   "stem": "R(A, B, C, D) için A → B, B → C ve C → D. Candidate key hangisidir?",
+   "options": [
+    "B",
+    "(A, D)",
+    "A",
+    "(A, B)"
+   ],
+   "answer": 2,
+   "why": "{A}⁺ = {A, B, C, D}. (A, B) ve (A, D) superkey’dir ama indirgenebilir.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 10, s. 5–7)"
+  },
+  {
+   "id": "alistirma-11",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "advanced-normalization"
+   ],
+   "exam": "final",
+   "lang": "tr",
+   "stem": "Bir relation’daki her determinant candidate key, ama A −>> B ve A −>> C nontrivial MVD’leri var. En yüksek normal form?",
+   "options": [
+    "2NF",
+    "BCNF",
+    "4NF",
+    "5NF"
+   ],
+   "answer": 1,
+   "why": "Her determinantın anahtar olması BCNF’yi sağlar; nontrivial MVD 4NF’yi engeller.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 10, s. 9, 15–16)"
+  },
+  {
+   "id": "alistirma-12",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "logical-design"
+   ],
+   "exam": "final",
+   "lang": "tr",
+   "stem": "Her pasaport tam olarak bir kişiye aittir; bir kişinin ise en fazla bir pasaportu vardır, hiç olmayabilir. Bu 1:1 Person–Passport ilişkisi tablolara nasıl eşlenir?",
+   "options": [
+    "İki entity tek tabloda birleştirilir",
+    "Yeni bir PersonPassport tablosu şarttır",
+    "passportNo, Person içine zorunlu FK olur",
+    "Person’ın PK’si Passport içine FK olur"
+   ],
+   "answer": 3,
+   "why": "Optional katılan Person parent, mandatory katılan Passport child’dır; parent’ın PK’si child’a kopyalanır.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 12, s. 8)"
+  },
+  {
+   "id": "alistirma-13",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "physical-design"
+   ],
+   "exam": "final",
+   "lang": "tr",
+   "stem": "Bir dosya branchNo’ya göre sıralı ve branchNo anahtar değil. Bu alandaki index’in adı?",
+   "options": [
+    "Primary index",
+    "Secondary index",
+    "Clustering index",
+    "Hash index"
+   ],
+   "answer": 2,
+   "why": "Sıralama alanı anahtarsa primary, değilse clustering index olur.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 13, s. 21–22)"
+  },
+  {
+   "id": "alistirma-14",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "physical-design"
+   ],
+   "exam": "final",
+   "lang": "tr",
+   "stem": "Hangi durumda index eklemekten kaçınmalısın?",
+   "options": [
+    "Sorgu, relation’ın büyük bölümünü döndürüyorsa",
+    "Sütun sık sık join koşulunda geçiyorsa",
+    "Sütun ORDER BY’da kullanılıyorsa",
+    "Index, tabloya gitmeden sorguyu cevaplıyorsa"
+   ],
+   "answer": 0,
+   "why": "Satırların çoğu okunacaksa index üzerinden gitmek ek maliyettir. Diğer üçü wish-list’te “ekle” maddeleridir.",
+   "ref": "Alıştırma · CSE 204 slaytları (Ders 13, s. 24–25)"
+  }
+ ]
+}

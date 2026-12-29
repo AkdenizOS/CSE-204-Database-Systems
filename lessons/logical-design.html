@@ -1,0 +1,105 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_11_ConceptualDesign.pdf" target="_blank" rel="noopener noreferrer">Ders 11 slaytı (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_12_LogicalDesign.pdf" target="_blank" rel="noopener noreferrer">Ders 12 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Kavramsal ve mantıksal tasarım</h1>
+  <p class="lead">Metodolojinin adımları, “bu iş hangi aşamada?” soruları ve bir ER diyagramını tablolara çevirme kuralları.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="uc-asama" data-min="5">
+<h2>Üç aşama, üç soru</h2>
+<div class="table-wrap"><table><thead><tr><th>Aşama</th><th>Neden bağımsız?</th><th>Çıktısı</th></tr></thead><tbody><tr><td>Conceptual</td><td>Bütün fiziksel ayrıntılardan ve veri modelinden</td><td>ER diyagramı, data dictionary</td></tr><tr><td>Logical</td><td>Belirli DBMS’ten; ama ilişkisel modeli seçmiştir</td><td>Normalize edilmiş relation’lar, kısıtlar</td></tr><tr><td>Physical</td><td>Hiçbirinden; seçilen DBMS’e özeldir</td><td>Tablolar, dosya düzeni, index, view, güvenlik</td></tr></tbody></table></div>
+<div class="box box--intuition"><span class="box__label">Sezgi</span><p>Logical design <strong>what</strong>, physical design <strong>how</strong> sorusunu cevaplar.</p></div>
+<div data-exam-ref="2021-final-q1"></div>
+<div class="quiz" id="ld-phase">
+  <p class="quiz__q">“Relation’ları normalizasyonla doğrula” hangi aşamadadır?</p>
+  <button class="quiz__opt">Conceptual<span class="why">Bu aşamada henüz relation yoktur, entity vardır.</span></button>
+  <button class="quiz__opt" data-correct>Logical<span class="why">Adım 2.2: relation’lar türetildikten hemen sonra.</span></button>
+  <button class="quiz__opt">Physical<span class="why">Bu aşamada tablolar zaten doğrulanmış gelir.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="adimlar" data-min="5">
+<h2>Metodoloji adımları</h2>
+<p><strong>Adım 1 · Conceptual:</strong> entity türleri → ilişki türleri → attribute’lar → domain’ler → candidate/primary/alternate key → EER <em>(optional)</em> → redundancy kontrolü → transaction’larla doğrulama → kullanıcıyla gözden geçirme.</p>
+<p><strong>Adım 2 · Logical:</strong> relation’ları türet → normalizasyonla doğrula → transaction’larla doğrula → integrity constraint’leri tanımla → kullanıcıyla gözden geçir → local modelleri global modelde birleştir <em>(optional)</em> → gelecekteki büyümeyi değerlendir.</p>
+<div class="box box--trap"><span class="box__label">Tuzak · hangi adım optional?</span><p>Logical design’daki optional adım <strong>2.6 Merge</strong>’dir: tek user view varsa birleştirecek model yoktur. “Kullanıcıyla gözden geçirme” her aşamada vardır ve optional değildir. Arşivdeki bir final çıktısında cevap anahtarı bunun tersini yazıyor; klasördeki not da bazı cevapların bilerek yanlış girildiğini söylüyor. Slaytı esas al.</p></div>
+<div data-exam-ref="final-35q-q13"></div>
+<div data-exam-ref="2021-final-q7"></div>
+</section>
+
+<section class="lsec" id="mapping" data-min="6">
+<h2>ER’den tabloya: eşleme kuralları</h2>
+<div class="table-wrap"><table><thead><tr><th>ER’deki yapı</th><th>Tablodaki karşılığı</th></tr></thead><tbody><tr><td>Strong entity</td><td>Basit attribute’larıyla bir relation</td></tr><tr><td>Weak entity</td><td>Bir relation; PK’si sahibinin PK’sini de içerir</td></tr><tr><td>1:*</td><td>“Bir” tarafın PK’si “çok” tarafa <strong>FK</strong> olur</td></tr><tr><td>1:1, iki taraf mandatory</td><td><strong>Tek relation’da birleştir</strong></td></tr><tr><td>1:1, bir taraf mandatory</td><td>Optional tarafın PK’si mandatory tarafa FK olur</td></tr><tr><td>1:1, iki taraf optional</td><td>Ek bilgi yoksa seçim serbest</td></tr><tr><td>*:*</td><td><strong>Yeni relation</strong>; iki PK de FK olur ve birlikte PK’yi oluşturur</td></tr><tr><td>Multi-valued attribute</td><td>Yeni relation; sahibinin PK’si FK olur</td></tr></tbody></table></div>
+<p>Superclass/subclass için: mandatory + nondisjoint → tek tablo; optional + nondisjoint → iki tablo; mandatory + disjoint → her alt sınıfa bir tablo; optional + disjoint → üst sınıfa ve her alt sınıfa birer tablo.</p>
+<div class="quiz" id="ld-fk">
+  <p class="quiz__q"><code>Department 1..1 — 1..* Teacher</code>. Foreign key nereye?</p>
+  <button class="quiz__opt"><code>Department</code> içine <code>teacherID</code><span class="why">Bir bölümün çok öğretmeni var; tek hücreye sığmaz.</span></button>
+  <button class="quiz__opt">Yeni bir <code>DeptTeacher</code> tablosuna<span class="why">Bu yalnızca *:* için gerekir.</span></button>
+  <button class="quiz__opt" data-correct><code>Teacher</code> içine <code>deptID</code><span class="why">PK “bir” taraftan “çok” tarafa kopyalanır.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="mapping-uygulama" data-min="7">
+<h2>Final sorusu: kaç relation?</h2>
+<p>Finallerde aynı diyagram farklı varsayımlarla soruldu. Önce kendin say, sonra adımları izle.</p>
+<div id="map-lab"></div>
+<div data-exam-ref="final-35q-mapping"></div>
+<div class="box box--trap"><span class="box__label">Tuzak · 1:1 mandatory zincirleme birleşir</span><p>Bütün ilişkiler iki taraflı mandatory 1:1 olursa her birleşme bir sonrakini de içine alır ve <strong>tek</strong> relation kalır. Bütün ilişkiler *:* olursa her entity ve her ilişki ayrı relation olur.</p></div>
+</section>
+
+</article>
+<script>
+(function () {
+  if (!window.Lab) return;
+  function pick(host, items, draw) {
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:12px 0";
+    let body = document.createElement("div");
+    host.append(bar, body);
+    items.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn--sm"; b.textContent = it.name;
+      b.addEventListener("click", () => {
+        Array.from(bar.children).forEach((x) => { x.classList.toggle("btn--accent", x === b); x.setAttribute("aria-pressed", x === b); });
+        const fresh = document.createElement("div");
+        body.replaceWith(fresh); body = fresh;
+        draw(fresh, it);
+      });
+      bar.append(b);
+    });
+    bar.firstChild.click();
+  }
+
+  const host = document.getElementById("map-lab");
+  if (!host) return;
+  const base = [["A","B","1:*"],["X","B","1:*"],["X","C","1:*"],["X","D","1:1"],["E","X","1:*"]];
+  const cases = [
+    { name: "Sınavdaki diyagram", rel: base },
+    { name: "Hepsi 1:1, mandatory", rel: base.map(([a, b]) => [a, b, "1:1"]) },
+    { name: "Hepsi *:*", rel: base.map(([a, b]) => [a, b, "*:*"]) }
+  ];
+  function map(rels) {
+    let R = ["A","B","C","X","D","E"].map((e) => ({ of: [e], fk: [] }));
+    const find = (e) => R.find((r) => !r.link && r.of.includes(e));
+    const frames = [], snap = (caption, hot) => frames.push({ caption, hot, R: R.map((r) => ({ of: r.of.slice(), fk: r.fk.slice(), link: r.link })) });
+    snap("Her strong entity bir relation ile başlar: 6 relation.");
+    rels.filter((r) => r[2] === "1:1").forEach(([a, b]) => {
+      const x = find(a), y = find(b);
+      if (x !== y) { x.of.push(...y.of); x.fk.push(...y.fk); R = R.filter((r) => r !== y); }
+      snap(`${a}–${b} iki taraflı mandatory 1:1: tek relation’da birleşir → ${x.of.join("")}.`, x.of.join(""));
+    });
+    rels.filter((r) => r[2] === "1:*").forEach(([one, many]) => { const m = find(many); m.fk.push(one.toLowerCase() + "No"); snap(`${one} (1) – ${many} (*): ${one.toLowerCase()}No, ${m.of.join("")} içine foreign key olur.`, m.of.join("")); });
+    rels.filter((r) => r[2] === "*:*").forEach(([a, b]) => { R.push({ of: [a, b], fk: [a.toLowerCase() + "No", b.toLowerCase() + "No"], link: true }); snap(`${a}–${b} *:*: ilişki için yeni relation ${a}${b}.`, a + b); });
+    const none = R.filter((r) => !r.fk.length).map((r) => r.of.join(""));
+    snap(`<strong>${R.length} relation.</strong> Foreign key içermeyenler: ${none.length ? none.join(", ") : "yok"}.`);
+    return frames;
+  }
+  pick(host, cases, (el, c) => {
+    Lab.stepper(el, { title: c.name, frames: map(c.rel), interval: 1700, render(f, i, stage) {
+      stage.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Relation</th><th>Foreign key</th></tr></thead><tbody>${f.R.map((r) => { const n = r.of.join(""); return `<tr${n === f.hot ? ' style="background:var(--ok-bg)"' : ""}><td><strong>${n}</strong></td><td>${r.fk.join(", ") || "–"}</td></tr>`; }).join("")}</tbody></table></div><p>Toplam: ${f.R.length}</p>`;
+    } });
+  });
+})();
+</script>

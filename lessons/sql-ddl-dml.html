@@ -1,0 +1,88 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_04_SQL.pdf" target="_blank" rel="noopener noreferrer">Ders 4 slaytı (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_05_SQL_Advanced.pdf" target="_blank" rel="noopener noreferrer">Ders 5 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>SQL: Veri değiştirme, tablo, view ve yetki</h1>
+  <p class="lead">INSERT, UPDATE, DELETE; kısıtlı tablo yaratma; view güncelleme kuralları ve GRANT / REVOKE.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="dml" data-min="5">
+<h2>INSERT, UPDATE, DELETE</h2>
+<pre><code>INSERT INTO Staff (staffNo, fName, lName, position, salary, branchNo)
+VALUES ('SG44', 'Anne', 'Jones', 'Assistant', 8100, 'B003');
+
+UPDATE Staff SET salary = salary * 1.05 WHERE position = 'Manager';
+
+DELETE FROM Viewing WHERE propertyNo = 'PG4';</code></pre>
+<p>Var olan satırlardan yeni satır üretmek için <code>INSERT … SELECT</code> kullanılır; 2025 vizesindeki “Nisan’ı Mayıs’a kopyala” sorusu tam olarak budur.</p>
+<div class="box box--trap"><span class="box__label">Tuzak · WHERE yoksa bütün tablo</span><p><code>UPDATE</code> ve <code>DELETE</code> için <code>WHERE</code> isteğe bağlıdır; yazmazsan <strong>her satır</strong> etkilenir. <code>DELETE</code> satırları siler ama tablo kalır; tabloyu <code>DROP TABLE</code> kaldırır.</p></div>
+<div class="quiz" id="sd-insert">
+  <p class="quiz__q">Bir çalışan ikinci bir projeye <em>de</em> atanacak (ilkinden ayrılmadan). <code>EmpProj(empID, projID)</code> üzerinde hangi komut?</p>
+  <button class="quiz__opt"><code>UPDATE EmpProj SET projID = …</code><span class="why">Bu, onu ilk projesinden alıp taşır.</span></button>
+  <button class="quiz__opt" data-correct><code>INSERT INTO EmpProj VALUES (335, 'PCS101')</code><span class="why">Yeni bir ilişki satırı eklenir, eskisi kalır.</span></button>
+  <button class="quiz__opt"><code>ALTER TABLE EmpProj ADD …</code><span class="why"><code>ALTER</code> yapıyı değiştirir, veri eklemez.</span></button>
+</div>
+<div data-exam-ref="2018-vize-q6-dml"></div>
+<div data-exam-ref="2025-vize-q18"></div>
+</section>
+
+<section class="lsec" id="create-table" data-min="6">
+<h2>CREATE TABLE ve kısıtlar</h2>
+<pre><code>CREATE TABLE Question (
+  AssignmentID INT NOT NULL,
+  Num          INT NOT NULL,
+  Text         VARCHAR(255),
+  Points       INT DEFAULT 0 CHECK (Points &gt;= 0),
+  PRIMARY KEY (AssignmentID, Num),
+  FOREIGN KEY (AssignmentID) REFERENCES Assignment (AssignmentID)
+    ON DELETE CASCADE ON UPDATE CASCADE
+);</code></pre>
+<p>Bütünlük özelliği beş kısıt türünü destekler: <strong>required data</strong> (<code>NOT NULL</code>), <strong>domain</strong> (<code>CHECK</code>), <strong>entity integrity</strong> (<code>PRIMARY KEY</code>), <strong>referential integrity</strong> (<code>FOREIGN KEY</code>) ve <strong>general constraints</strong>. Alternatif anahtar için <code>UNIQUE</code>.</p>
+<div class="box box--rule"><span class="box__label">Kural · parent satırı silinince child ne olur?</span><ul><li><code>CASCADE</code>: child satırları da silinir.</li><li><code>SET NULL</code>: foreign key null olur (sütun null kabul etmeli).</li><li><code>SET DEFAULT</code>: varsayılan değere döner.</li><li><code>NO ACTION</code>: silme reddedilir. <strong>Varsayılan budur.</strong></li></ul></div>
+<div class="box box--trap"><span class="box__label">Tuzak · slaytta yazım hatası</span><p>Ders 5, slayt 12 <code>SET NULL</code> için “only valid if FK columns are NOT NULL” diyor; doğrusu tersidir: sütun null <strong>kabul etmelidir</strong>.</p></div>
+<p>Sonradan değişiklik: <code>ALTER TABLE Assignment ADD TotalPoints INT DEFAULT 0;</code></p>
+<div class="quiz" id="sd-cascade">
+  <p class="quiz__q"><code>Question</code> tablosu foreign key’inde hiçbir <code>ON DELETE</code> yazmıyor. Soruları olan bir ödevi silmek istersen?</p>
+  <button class="quiz__opt">Sorular da silinir<span class="why">Bunun için açıkça <code>ON DELETE CASCADE</code> gerekir.</span></button>
+  <button class="quiz__opt">Soruların <code>AssignmentID</code>’si null olur<span class="why">Hem <code>SET NULL</code> yazılmalı hem sütun null kabul etmelidir; burada PK parçası.</span></button>
+  <button class="quiz__opt" data-correct>Silme reddedilir<span class="why">Varsayılan <code>NO ACTION</code>’dır.</span></button>
+</div>
+<div data-exam-ref="2019-vize-s3"></div>
+</section>
+
+<section class="lsec" id="views" data-min="5">
+<h2>View yaratma ve güncelleme</h2>
+<pre><code>CREATE VIEW Staff3 AS                 -- vertical view: maaş gizli
+SELECT staffNo, fName, lName, position
+FROM Staff
+WHERE branchNo = 'B003';</code></pre>
+<div class="box box--rule"><span class="box__label">Kural · ISO’ya göre güncellenebilir view</span><ul><li><code>DISTINCT</code> yok.</li><li><code>SELECT</code> listesindeki her öğe bir sütun adıdır ve hiçbir sütun iki kez geçmez.</li><li><code>FROM</code> tek bir tablo (veya güncellenebilir view) içerir.</li><li><code>WHERE</code> içinde aynı tabloyu kullanan alt sorgu yok.</li><li><code>GROUP BY</code> / <code>HAVING</code> yok.</li></ul><p>Ayrıca eklenen satır base table’ın kısıtlarını (ör. <code>NOT NULL</code>) bozmamalıdır.</p></div>
+<p><code>WITH CHECK OPTION</code>, view üzerinden yapılan değişikliğin satırı view’dan düşürmesini engeller: <code>branchNo = 'B003'</code> view’ından bir personeli B002’ye taşıyamazsın.</p>
+<div class="quiz" id="sd-view">
+  <p class="quiz__q"><code>SELECT branchNo, COUNT(*) AS cnt FROM Staff GROUP BY branchNo</code> view’ında <code>cnt</code>’yi güncelleyebilir misin?</p>
+  <button class="quiz__opt">Evet, tek tabloya dayanıyor<span class="why">Tek tablo gerekli ama yeterli değil.</span></button>
+  <button class="quiz__opt" data-correct>Hayır; <code>cnt</code> hesaplanan değerdir ve hangi satırın değişeceği belirsizdir<span class="why">DBMS değişikliği kaynak satıra kadar izleyemez.</span></button>
+  <button class="quiz__opt">Yalnızca <code>WITH CHECK OPTION</code> ile<span class="why">Bu seçenek güncellenebilirlik kazandırmaz, yalnızca denetler.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="grant" data-min="5">
+<h2>Yetkiler ve transaction</h2>
+<pre><code>GRANT SELECT ON Project TO PUBLIC;
+GRANT DELETE ON Company TO Supervisor WITH GRANT OPTION;
+REVOKE SELECT ON Branch FROM PUBLIC;</code></pre>
+<p>Yetkiler: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>REFERENCES</code>, <code>USAGE</code>. <code>PUBLIC</code> şimdiki ve gelecekteki bütün kullanıcılardır. <code>WITH GRANT OPTION</code> alan kişi yetkiyi başkasına da verebilir.</p>
+<div class="box box--trap"><span class="box__label">Tuzak · soru “başkasına verebilsin” diyorsa</span><p>2018 ve 2023 vizelerinde “Allow Supervisors to give this privilege to others” geçti. <code>WITH GRANT OPTION</code> yazılmazsa cevap eksiktir.</p></div>
+<p><strong>Transaction</strong>, bölünemez iş birimidir: <code>COMMIT</code> değişiklikleri kalıcı yapar, <code>ROLLBACK</code> hepsini geri alır. SQL transaction’ları iç içe açılamaz.</p>
+<div class="quiz" id="sd-grant">
+  <p class="quiz__q">Rektör bütün tabloları görsün, veri ekleyip değiştirsin ama <strong>silemesin</strong>. Hangi yetkiler?</p>
+  <button class="quiz__opt"><code>ALL PRIVILEGES</code><span class="why">Bu <code>DELETE</code>’i de verir.</span></button>
+  <button class="quiz__opt"><code>SELECT, UPDATE</code><span class="why">Veri ekleme (<code>INSERT</code>) eksik kaldı.</span></button>
+  <button class="quiz__opt" data-correct><code>SELECT, INSERT, UPDATE</code><span class="why">İstenen üç işlem var, <code>DELETE</code> yok.</span></button>
+</div>
+<div data-exam-ref="2025-final-q13"></div>
+<div data-exam-ref="2019-vize-s5-view"></div>
+</section>
+
+</article>

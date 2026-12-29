@@ -1,0 +1,97 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_04_SQL.pdf" target="_blank" rel="noopener noreferrer">Ders 4 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>SQL: SELECT, filtreleme ve gruplama</h1>
+  <p class="lead">Tek tablodan doğru satırları seçmek, null ve LIKE tuzakları, GROUP BY ile HAVING’in farkı ve bir sorgunun hangi sırayla çalıştığı.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="select-iskeleti" data-min="4">
+<h2>SELECT’in iskeleti</h2>
+<p>Bu derste slaytlardaki <code>Staff</code> tablosunu kullanıyoruz:</p>
+<div class="table-wrap"><table><thead><tr><th>staffNo</th><th>lName</th><th>position</th><th>salary</th><th>branchNo</th></tr></thead><tbody><tr><td>SL21</td><td>White</td><td>Manager</td><td>30000</td><td>B005</td></tr><tr><td>SG37</td><td>Beech</td><td>Assistant</td><td>12000</td><td>B003</td></tr><tr><td>SG14</td><td>Ford</td><td>Supervisor</td><td>18000</td><td>B003</td></tr><tr><td>SA9</td><td>Howe</td><td>Assistant</td><td>9000</td><td>B007</td></tr><tr><td>SG5</td><td>Brand</td><td>Manager</td><td>24000</td><td>B003</td></tr><tr><td>SL41</td><td>Lee</td><td>Assistant</td><td>9000</td><td>B005</td></tr></tbody></table></div>
+<pre><code>SELECT [DISTINCT] sütunlar      -- hangi sütunlar?
+FROM   tablo                    -- nereden?
+[WHERE koşul]                   -- hangi satırlar?
+[GROUP BY sütunlar]             -- nasıl gruplanacak?
+[HAVING koşul]                  -- hangi gruplar?
+[ORDER BY sütunlar [DESC]];     -- hangi sırayla?</code></pre>
+<p>Yalnızca <code>SELECT</code> ve <code>FROM</code> zorunludur; sıra değiştirilemez. Sayısal olmayan sabitler tek tırnak ister: <code>'London'</code>.</p>
+<div class="box box--trap"><span class="box__label">Tuzak · SELECT yinelenenleri atmaz</span><p><code>SELECT branchNo FROM Staff</code> altı satır döndürür. Üç farklı şube istiyorsan <code>SELECT DISTINCT branchNo</code> yaz.</p></div>
+<div data-exam-ref="2025-quiz1-matching"></div>
+</section>
+
+<section class="lsec" id="where" data-min="5">
+<h2>WHERE: aralık, küme, desen, null</h2>
+<div class="table-wrap"><table><thead><tr><th>Koşul</th><th>Örnek</th><th>Not</th></tr></thead><tbody><tr><td>Aralık</td><td><code>salary BETWEEN 12000 AND 24000</code></td><td>İki uç da <strong>dahil</strong></td></tr><tr><td>Küme</td><td><code>position IN ('Manager','Supervisor')</code></td><td>OR zincirinin kısası</td></tr><tr><td>Desen</td><td><code>address LIKE '%Glasgow%'</code></td><td><code>%</code>: sıfır veya daha çok karakter, <code>_</code>: tam bir karakter</td></tr><tr><td>Null</td><td><code>comment IS NULL</code></td><td><code>= NULL</code> asla doğru olmaz</td></tr></tbody></table></div>
+<div class="box box--trap"><span class="box__label">Tuzak · = NULL</span><p>Null ile yapılan her karşılaştırma “bilinmiyor” (unknown) üretir ve <code>WHERE</code> yalnızca doğru olan satırları geçirir. Bu yüzden <code>comment = NULL</code> hiç satır döndürmez.</p></div>
+<div class="quiz" id="ss-like">
+  <p class="quiz__q"><code>WHERE Department LIKE '%E'</code> neyi bulur?</p>
+  <button class="quiz__opt">E ile başlayan bölümleri<span class="why">Onun deseni <code>'E%'</code> olurdu. 2025 quizindeki yaygın hata budur.</span></button>
+  <button class="quiz__opt">İçinde E geçen bölümleri<span class="why">Onun deseni <code>'%E%'</code> olurdu.</span></button>
+  <button class="quiz__opt" data-correct>E ile biten bölümleri<span class="why"><code>%</code> baştaki her şeyi karşılar, son karakter E olmalıdır (CSE gibi).</span></button>
+</div>
+<div data-exam-ref="2025-quiz1-build"></div>
+</section>
+
+<section class="lsec" id="aggregate" data-min="4">
+<h2>Aggregate fonksiyonlar</h2>
+<p>ISO standardı beş fonksiyon tanımlar: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>. Yalnızca <code>SELECT</code> listesinde ve <code>HAVING</code> içinde kullanılabilirler.</p>
+<pre><code>SELECT COUNT(*) AS n, MIN(salary) AS lo, MAX(salary) AS hi, AVG(salary) AS av
+FROM Staff;          -- 6, 9000, 30000, 17000</code></pre>
+<div class="box box--rule"><span class="box__label">Kural · null ve COUNT</span><p><code>COUNT(*)</code> bütün satırları sayar. Diğerleri, <code>COUNT(sütun)</code> dahil, önce null’ları atar. <code>COUNT(DISTINCT sütun)</code> farklı değerleri sayar.</p></div>
+<div class="quiz" id="ss-count">
+  <p class="quiz__q">10 satırın 3’ünde <code>comment</code> null. <code>COUNT(*)</code> ve <code>COUNT(comment)</code> sırasıyla kaçtır?</p>
+  <button class="quiz__opt" data-correct>10 ve 7<span class="why"><code>COUNT(*)</code> satırları, <code>COUNT(comment)</code> null olmayan değerleri sayar.</span></button>
+  <button class="quiz__opt">10 ve 10<span class="why"><code>COUNT(sütun)</code> null’ları saymaz.</span></button>
+  <button class="quiz__opt">7 ve 7<span class="why"><code>COUNT(*)</code> null’lara bakmaz.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="group-by" data-min="7">
+<h2>GROUP BY ve HAVING, adım adım</h2>
+<p>Soru: maaşı 9000’den yüksek personeli say; yalnızca birden fazla böyle personeli olan şubeleri göster. Çalıştırmadan önce tahmin et: kaç satır döner?</p>
+<pre><code>SELECT branchNo, COUNT(staffNo) AS myCount, SUM(salary) AS mySum
+FROM Staff
+WHERE salary &gt; 9000
+GROUP BY branchNo
+HAVING COUNT(staffNo) &gt; 1
+ORDER BY branchNo;</code></pre>
+<div id="group-lab"></div>
+<div class="box box--rule"><span class="box__label">Kural · WHERE satırı, HAVING grubu süzer</span><p><code>WHERE</code> gruplamadan <strong>önce</strong> satırları, <code>HAVING</code> gruplamadan <strong>sonra</strong> grupları eler. <code>SELECT</code> listesindeki aggregate olmayan her sütun <code>GROUP BY</code> içinde olmalıdır.</p></div>
+<div class="quiz" id="ss-having">
+  <p class="quiz__q">“En az 5 sorusu olan ödevler” koşulu nereye yazılır?</p>
+  <button class="quiz__opt"><code>WHERE COUNT(*) &gt;= 5</code><span class="why"><code>WHERE</code> içinde aggregate kullanılamaz; o anda grup henüz yoktur.</span></button>
+  <button class="quiz__opt" data-correct><code>HAVING COUNT(*) &gt;= 5</code><span class="why">Koşul grubun kendisi hakkındadır.</span></button>
+  <button class="quiz__opt"><code>ORDER BY COUNT(*) &gt;= 5</code><span class="why"><code>ORDER BY</code> satır elemez, yalnızca sıralar.</span></button>
+</div>
+</section>
+
+</article>
+<script>
+(function () {
+  if (!window.Lab) return;
+  const table = (head, rows, mark) => `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr${mark && mark(i) ? ` style="background:var(--${mark(i)})"` : ""}>${r.map((c) => `<td>${c === null ? "<em>null</em>" : c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+  const host = document.getElementById("group-lab");
+  if (!host) return;
+  const staff = [["SL21","White",30000,"B005"],["SG37","Beech",12000,"B003"],["SG14","Ford",18000,"B003"],["SA9","Howe",9000,"B007"],["SG5","Brand",24000,"B003"],["SL41","Lee",9000,"B005"]];
+  const H = ["staffNo","lName","salary","branchNo"], G = ["branchNo","myCount","mySum"];
+  const kept = staff.filter((r) => r[2] > 9000);
+  const groups = new Map();
+  kept.forEach((r) => { const g = groups.get(r[3]) || []; g.push(r); groups.set(r[3], g); });
+  const agg = Array.from(groups, ([b, rs]) => [b, rs.length, rs.reduce((s, r) => s + r[2], 0)]);
+  const passed = agg.filter((r) => r[1] > 1).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  const grouped = Array.from(groups.values()).flat(), ids = Array.from(groups.keys());
+  const frames = [
+    { caption: `<strong>FROM</strong> Staff: ${staff.length} satırın hepsi aday.`, html: table(H, staff) },
+    { caption: `<strong>WHERE</strong> salary &gt; 9000: ${staff.length - kept.length} satır elendi, ${kept.length} satır kaldı.`, html: table(H, staff, (i) => (staff[i][2] > 9000 ? "ok-bg" : "bad-bg")) },
+    { caption: `<strong>GROUP BY</strong> branchNo: ${groups.size} grup oluştu. B007 daha WHERE’de tümüyle elendiği için grubu yok.`, html: table(H, grouped, (i) => (ids.indexOf(grouped[i][3]) % 2 ? "stone-100" : "ok-bg")) },
+    { caption: "Her grup için <strong>COUNT</strong> ve <strong>SUM</strong> hesaplanır; grup başına tek satır kalır.", html: table(G, agg) },
+    { caption: `<strong>HAVING</strong> COUNT &gt; 1: ${agg.length - passed.length} grup elendi.`, html: table(G, agg, (i) => (agg[i][1] > 1 ? "ok-bg" : "bad-bg")) },
+    { caption: `<strong>SELECT + ORDER BY</strong>: sonuç ${passed.length} satır.`, html: table(G, passed) }
+  ];
+  Lab.stepper(host, { title: "Sorgunun mantıksal çalışma sırası", frames, interval: 1800, render(f, i, stage) { stage.innerHTML = f.html; } });
+})();
+</script>

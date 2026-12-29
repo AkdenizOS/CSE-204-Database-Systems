@@ -1,0 +1,8 @@
+name: Course Standard Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    uses: AkdenizOS/.github/.github/workflows/course-check.yml@main

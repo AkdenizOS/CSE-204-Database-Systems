@@ -1,0 +1,122 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src"><a href="https://github.com/AkdenizOS/CSE-204-Database-Systems/blob/main/resources/slides/CSE204_Lecture_08_ERModeling.pdf" target="_blank" rel="noopener noreferrer">Ders 8 slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>ER modelleme, fan ve chasm tuzakları, EER</h1>
+  <p class="lead">Entity, ilişki ve multiplicity okumak; neredeyse her sınavda çıkan bağlantı tuzaklarını tanıyıp düzeltmek.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="yapi-taslari" data-min="4">
+<h2>Entity, ilişki, attribute</h2>
+<div class="table-wrap"><table><thead><tr><th>Kavram</th><th>Tanım</th><th>Örnek</th></tr></thead><tbody><tr><td>Entity type</td><td>Bağımsız varlığı olan, aynı özellikteki nesneler</td><td><code>Staff</code></td></tr><tr><td>Relationship type</td><td>Entity type’lar arasındaki anlamlı bağ</td><td><code>Manages</code></td></tr><tr><td>Degree</td><td>Katılan entity sayısı</td><td>binary, ternary, quaternary</td></tr><tr><td>Recursive</td><td>Aynı entity farklı rollerle iki kez</td><td><code>Staff</code> supervises <code>Staff</code></td></tr><tr><td>Derived attribute</td><td>Başka değerden hesaplanan</td><td>doğum tarihinden yaş</td></tr><tr><td>Multi-valued</td><td>Bir occurrence için birden çok değer</td><td>şubenin telefonları</td></tr></tbody></table></div>
+<div class="box box--rule"><span class="box__label">Kural · strong ve weak entity</span><p><strong>Weak entity</strong> varlığı için başka bir entity’ye bağlıdır. Slaytta <code>Client</code> strong, <code>Preference</code> weak’tir: müşteri yoksa tercihi de yoktur ve tek başına bir primary key’i bulunmaz.</p></div>
+<div class="quiz" id="er-weak">
+  <p class="quiz__q">Hangisi weak entity adayıdır?</p>
+  <button class="quiz__opt"><code>Course</code><span class="why">Bölüm ve koduyla kendi başına tanımlanır.</span></button>
+  <button class="quiz__opt" data-correct>Bir faturanın <code>InvoiceLine</code> satırı<span class="why">“3. satır” ancak hangi faturanın olduğu bilinirse anlamlıdır.</span></button>
+  <button class="quiz__opt"><code>Student</code><span class="why">Öğrenci numarası onu bağımsız tanımlar.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="multiplicity" data-min="5">
+<h2>Multiplicity okumak</h2>
+<p><code>Staff 0..1 — Oversees — 0..* PropertyForRent</code>. İlişkinin <strong>karşı ucundaki</strong> sayıyı oku:</p>
+<ul><li>Bir personel 0 veya daha çok ilanla ilgilenir (Property ucundaki <code>0..*</code>).</li><li>Bir ilanla 0 veya 1 personel ilgilenir (Staff ucundaki <code>0..1</code>).</li></ul>
+<div class="box box--rule"><span class="box__label">Kural · min..max</span><p>Sağdaki sayı <strong>cardinality</strong> (en fazla kaç?), soldaki sayı <strong>participation</strong> bilgisidir: <code>0</code> ise optional, <code>1</code> ise mandatory.</p></div>
+<div data-exam-ref="2023-quiz2-er"></div>
+<div class="quiz" id="er-mult">
+  <p class="quiz__q"><code>Teacher 1..* — — 1..1 Room</code> (ofis). Hangisi doğru?</p>
+  <button class="quiz__opt" data-correct>Her odada en az bir öğretmen vardır; her öğretmenin tam bir ofisi vardır<span class="why">Her uçtaki sayı, karşı taraftaki tek bir occurrence için okunur.</span></button>
+  <button class="quiz__opt">Her öğretmenin birden çok ofisi olabilir<span class="why">Room ucundaki <code>1..1</code> buna izin vermez.</span></button>
+  <button class="quiz__opt">Boş oda olabilir<span class="why">Teacher ucundaki <code>1..*</code> en az bir öğretmen ister.</span></button>
+</div>
+</section>
+
+<section class="lsec" id="fan-trap" data-min="6">
+<h2>Fan trap: yol var ama belirsiz</h2>
+<p>Slayttaki model: <code>Staff — Division — Branch</code>. Bir division’ın çok personeli <em>ve</em> çok şubesi var. Soru: SG37 hangi şubede çalışıyor?</p>
+<div id="trap-lab"></div>
+<div class="box box--rule"><span class="box__label">Kural · fan trap</span><p>Ortadaki entity’den iki yana <code>1:*</code> ilişki yelpaze gibi açılıyorsa, uçtaki occurrence’lar arasındaki yol <strong>belirsizdir</strong>. Çözüm: modeli gerçek hiyerarşiye göre yeniden sırala (<code>Division → Branch → Staff</code>).</p></div>
+<div data-exam-ref="2018-vize-q3-2"></div>
+<div data-exam-ref="2023-vize-q8"></div>
+</section>
+
+<section class="lsec" id="chasm-trap" data-min="6">
+<h2>Chasm trap ve redundant relationship</h2>
+<p><code>Branch 1..1 — 1..* Staff 0..1 — 0..* PropertyForRent</code>. PA14 ilanına henüz personel atanmadıysa hangi şubeye ait olduğunu <strong>bulamazsın</strong>: yol kopuk.</p>
+<div class="box box--rule"><span class="box__label">Kural · chasm trap</span><p>Yolun üzerinde <strong>optional participation</strong> (min 0) varsa bazı occurrence’lar arasında yol yoktur. Çözüm: eksik ilişkiyi doğrudan ekle (<code>Branch Offers PropertyForRent</code>).</p></div>
+<div class="box box--trap"><span class="box__label">Tuzak · doğrudan bağ ne zaman fazlalık?</span><p>Aynı doğrudan ilişki, yoldaki bütün katılımlar <strong>mandatory</strong> ise ve aynı anlamı taşıyorsa <strong>redundant</strong>’tır: bilgi zaten dolaylı yoldan bulunur. Karar için min değerlerine bak.</p></div>
+<div data-exam-ref="2018-vize-q3-1"></div>
+<div data-exam-ref="final-35q-q16"></div>
+<div data-exam-ref="2021-final-q2"></div>
+</section>
+
+<section class="lsec" id="eer" data-min="5">
+<h2>EER: superclass ve subclass</h2>
+<p><strong>Specialization</strong> farkları öne çıkarıp alt sınıflar yaratır, <strong>generalization</strong> ortak yönleri üst sınıfta toplar. Subclass, superclass’ın attribute’larını miras alır; aralarındaki ilişki 1:1’dir.</p>
+<div class="table-wrap"><table><thead><tr><th>Kısıt</th><th>Sorduğu soru</th><th>Değerleri</th></tr></thead><tbody><tr><td>Participation</td><td>Her üye bir alt sınıfa girmek zorunda mı?</td><td>Mandatory / Optional</td></tr><tr><td>Disjoint</td><td>Bir üye birden çok alt sınıfa girebilir mi?</td><td><strong>Or</strong> = disjoint (en fazla bir) / <strong>And</strong> = nondisjoint (birden çok olabilir)</td></tr></tbody></table></div>
+<div class="quiz" id="er-eer">
+  <p class="quiz__q"><code>{Mandatory, Or}</code> ne demektir?</p>
+  <button class="quiz__opt">Hiçbir alt sınıfa girmeyebilir, girerse yalnız birine<span class="why">Bu <code>{Optional, Or}</code>.</span></button>
+  <button class="quiz__opt">En az birine girer, birden çoğuna da girebilir<span class="why">Bu <code>{Mandatory, And}</code>.</span></button>
+  <button class="quiz__opt" data-correct>Tam olarak bir alt sınıfa girer<span class="why">Mandatory “en az bir”, Or “en fazla bir” demektir.</span></button>
+</div>
+<div data-exam-ref="2025-vize-q5-6"></div>
+</section>
+
+</article>
+<script>
+(function () {
+  if (!window.Lab) return;
+  const table = (head, rows, mark) => `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr${mark && mark(i) ? ` style="background:var(--${mark(i)})"` : ""}>${r.map((c) => `<td>${c === null ? "<em>null</em>" : c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+  function pick(host, items, draw) {
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:12px 0";
+    let body = document.createElement("div");
+    host.append(bar, body);
+    items.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn--sm"; b.textContent = it.name;
+      b.addEventListener("click", () => {
+        Array.from(bar.children).forEach((x) => { x.classList.toggle("btn--accent", x === b); x.setAttribute("aria-pressed", x === b); });
+        const fresh = document.createElement("div");
+        body.replaceWith(fresh); body = fresh;
+        draw(fresh, it);
+      });
+      bar.append(b);
+    });
+    bar.firstChild.click();
+  }
+
+  const host = document.getElementById("trap-lab");
+  if (!host) return;
+  // Bir başlangıç occurrence'ından ilişkileri izleyip ulaşılabilen sonuçları hesaplar.
+  const cases = [
+    { name: "Fan trap", start: "SG37", want: "Branch", steps: [
+      { title: "Staff → Division", rows: [["SG37","D1"],["SG14","D1"],["SL21","D2"]] },
+      { title: "Division → Branch", rows: [["D1","B003"],["D1","B007"],["D2","B005"]] } ] },
+    { name: "Düzeltilmiş model", start: "SG37", want: "Branch", steps: [
+      { title: "Staff → Branch", rows: [["SG37","B003"],["SG14","B003"],["SL21","B005"]] } ] },
+    { name: "Chasm trap", start: "PA14", want: "Branch", steps: [
+      { title: "Property → Staff", rows: [["PG4","SG14"],["PL94","SL41"],["PA14",null]] },
+      { title: "Staff → Branch", rows: [["SG14","B003"],["SL41","B005"]] } ] },
+    { name: "Chasm düzeltildi", start: "PA14", want: "Branch", steps: [
+      { title: "Property → Branch (Offers)", rows: [["PG4","B003"],["PL94","B005"],["PA14","B007"]] } ] }
+  ];
+  pick(host, cases, (el, c) => {
+    let cur = [c.start];
+    const frames = [{ caption: `Soru: ${c.start} hangi ${c.want} ile ilişkili?`, cur, k: -1 }];
+    c.steps.forEach((s, k) => {
+      const from = cur;
+      cur = s.rows.filter((r) => from.includes(r[0]) && r[1] !== null).map((r) => r[1]);
+      frames.push({ caption: `${s.title}: ${from.join(", ") || "∅"} → ${cur.length ? cur.join(", ") : "<strong>bağ yok</strong>"}.`, cur, from, k });
+    });
+    frames.push({ caption: cur.length === 1 ? `<strong>Tek cevap:</strong> ${cur[0]}.` : cur.length ? `<strong>Belirsiz:</strong> ${cur.join(" veya ")}. Bu bir fan trap.` : "<strong>Yol yok.</strong> Bu bir chasm trap.", cur, k: -1 });
+    Lab.stepper(el, { title: c.name, frames, interval: 1700, render(f, i, stage) {
+      stage.innerHTML = c.steps.map((s, k) => `<p>${s.title}</p>` + table(s.title.split(" (")[0].split(" → "), s.rows, (r) => (k === f.k && f.from.includes(s.rows[r][0]) ? (s.rows[r][1] === null ? "bad-bg" : "ok-bg") : ""))).join("");
+    } });
+  });
+})();
+</script>
